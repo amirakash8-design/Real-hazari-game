@@ -15,16 +15,16 @@
       background: radial-gradient(circle at 50% 35%, #1d4e3d 0%, #0b1912 85%); padding: 16px;
     }
     .login-card {
-      width: min(400px, 100%); background: rgba(19, 42, 31, 0.95); border: 1px solid rgba(245,197,66,0.35);
+      width: min(400px, 100%); background: rgba(19, 42, 31, 0.96); border: 1px solid rgba(245,197,66,0.38);
       border-radius: 18px; padding: 22px; text-align: center; box-shadow: 0 14px 35px rgba(0,0,0,0.55);
     }
     .login-card h1 { color: #f5c542; font-size: 24px; margin-bottom: 6px; }
     .login-card p { color: #b7d1c3; font-size: 13px; margin-bottom: 14px; }
     .login-card input {
       width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(245,197,66,0.35);
-      background: #0b1b14; color: #fff; margin-bottom: 10px; font-size: 14px;
+      background: #0b1b14; color: #fff; margin-bottom: 10px; font-size: 14px; user-select: text;
     }
-    .btn-full { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
+    .btn-full { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 800; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .btn-gold { background: linear-gradient(135deg, #f5c542, #c9971c); color: #111; }
     .btn-ghost-full { background: transparent; color: #dce8ef; border: 1px solid rgba(255,255,255,0.25); }
 
@@ -43,7 +43,8 @@
     }
     .user-chip {
       background: rgba(9, 17, 22, 0.82); border: 1px solid rgba(245,197,66,0.45); color: #f5c542;
-      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; max-width: 170px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .timer-pill {
       background: rgba(9, 17, 22, 0.88); border: 1px solid #f5c542; color: #f5c542;
@@ -75,7 +76,7 @@
       width: 88%; max-width: 520px; font-size: 11px; line-height: 1.25;
     }
     .show-item {
-      background: rgba(5, 22, 17, 0.72); border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(5, 22, 17, 0.75); border: 1px solid rgba(255,255,255,0.16);
       border-radius: 6px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .bot { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 15; }
@@ -87,7 +88,7 @@
       border: 3px solid #d8e6ec; display: flex; align-items: center; justify-content: center; font-size: 24px;
     }
     .bot-name { font-size: 12px; font-weight: 700; color: #dbe9f0; text-shadow: 0 2px 4px #000; }
-    .bot-cards { display: flex; gap: 2px; max-width: 115px; flex-wrap: wrap; justify-content: center; }
+    .bot-cards { display: flex; gap: 2px; max-width: 125px; flex-wrap: wrap; justify-content: center; }
     .mini-card {
       background: #fff; color: #111; font-size: 9px; font-weight: 800;
       padding: 1px 3px; border-radius: 3px; border: 1px solid #cbd5e1;
@@ -139,7 +140,7 @@
     .row { display: flex; justify-content: space-between; padding: 8px 10px; background: #0c1922; border-radius: 8px; margin-bottom: 7px; font-size: 14px; }
     .btn { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; background: #f5c542; color: #111; }
     .btn-ghost { background: transparent; color: #cfe0e8; border: 1px solid rgba(255,255,255,0.2); }
-    .modal input, .modal select { width: 100%; padding: 9px; margin: 6px 0 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #0c1922; color: #fff; }
+    .modal input, .modal select { width: 100%; padding: 9px; margin: 6px 0 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #0c1922; color: #fff; user-select: text; }
   </style>
 </head>
 <body>
@@ -148,8 +149,8 @@
       <h1>♠️ HAZARI</h1>
       <p>জিমেইল দিয়ে লগইন করুন অথবা গেস্ট হিসেবে শুরু করুন</p>
       <input id="gmailInput" type="email" placeholder="আপনার জিমেইল লিখুন (যেমন: name@gmail.com)" />
-      <button class="btn-full btn-gold" onclick="loginGmail()">জিমেইল দিয়ে ঢুকুন</button>
-      <button class="btn-full btn-ghost-full" onclick="loginGuest()">গেস্ট হিসেবে খেলুন</button>
+      <button type="button" class="btn-full btn-gold" onclick="loginGmail()">জিমেইল দিয়ে ঢুকুন</button>
+      <button type="button" class="btn-full btn-ghost-full" onclick="loginGuest()">গেস্ট হিসেবে খেলুন</button>
     </div>
   </div>
 
@@ -157,21 +158,21 @@
     <div class="rotate-notice show" id="rotateNotice">
       <div style="font-size:40px;">📱↻</div>
       <h2 style="color:#f5c542;">ফোনটি ল্যান্ডস্কেপে ঘোরান</h2>
-      <button class="btn" onclick="tryLandscape()">Landscape Lock</button>
-      <button class="btn btn-ghost" onclick="document.getElementById('rotateNotice').classList.remove('show')">এভাবেই দেখুন</button>
+      <button type="button" class="btn" onclick="tryLandscape()">Landscape Lock</button>
+      <button type="button" class="btn btn-ghost" onclick="document.getElementById('rotateNotice').classList.remove('show')">এভাবেই দেখুন</button>
     </div>
 
     <div class="top-bar">
       <div class="icon-row">
-        <button class="circle-btn" title="Wallet / Deposit" onclick="openModal('walletModal')">🏠</button>
-        <button class="circle-btn" title="New Deal" onclick="dealCards()">↻</button>
+        <button type="button" class="circle-btn" title="Wallet / Deposit" onclick="openModal('walletModal')">🏠</button>
+        <button type="button" class="circle-btn" title="New Deal" onclick="dealCards()">↻</button>
         <div class="timer-pill" id="timerTxt">02:00</div>
         <div class="user-chip" id="userChip">Guest</div>
       </div>
       <div class="icon-row">
-        <button class="circle-btn" title="Logout" onclick="logoutUser()">⎋</button>
-        <button class="circle-btn" id="soundBtn" title="Sound" onclick="toggleSound()">🔊</button>
-        <button class="circle-btn" title="Theme" onclick="cycleTheme()">🎨</button>
+        <button type="button" class="circle-btn" title="Logout" onclick="logoutUser()">⎋</button>
+        <button type="button" class="circle-btn" id="soundBtn" title="Sound" onclick="toggleSound()">🔊</button>
+        <button type="button" class="circle-btn" title="Theme" onclick="cycleTheme()">🎨</button>
       </div>
     </div>
 
@@ -193,17 +194,17 @@
       </div>
 
       <div class="oval-table" id="tableFelt">
-        <button class="sheet-btn" title="Score Sheet" onclick="openModal('scoreModal')">📋</button>
+        <button type="button" class="sheet-btn" title="Score Sheet" onclick="openModal('scoreModal')">📋</button>
         <div class="oval-inner">
           <div class="watermark">HAZARI</div>
-          <button class="ready-btn" id="readyBtn" onclick="onReadyClick()">READY</button>
+          <button type="button" class="ready-btn" id="readyBtn" onclick="onReadyClick()">READY</button>
           <div id="statusMsg" style="font-size:12px;color:#eaffd0;font-weight:700;"></div>
           <div class="showdown-grid hidden" id="showdownGrid"></div>
         </div>
       </div>
     </div>
 
-    <button class="sort-btn" onclick="sortHand()">SORT</button>
+    <button type="button" class="sort-btn" onclick="sortHand()">SORT</button>
     <div class="hand-dock" id="handDock"></div>
   </div>
 
@@ -212,7 +213,7 @@
       <h3>📊 Score Sheet</h3>
       <div id="scoreList"></div>
       <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-        <button class="btn btn-ghost" onclick="closeModal('scoreModal')">Close</button>
+        <button type="button" class="btn btn-ghost" onclick="closeModal('scoreModal')">Close</button>
       </div>
     </div>
   </div>
@@ -231,9 +232,9 @@
       <input id="amtInp" type="number" placeholder="Amount (USDT)" />
       <input id="txInp" type="text" placeholder="TxID / Hash" />
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn" onclick="submitDeposit()">Submit</button>
-        <button class="btn btn-ghost" onclick="openAdmin()">Admin</button>
-        <button class="btn btn-ghost" onclick="closeModal('walletModal')">Close</button>
+        <button type="button" class="btn" onclick="submitDeposit()">Submit</button>
+        <button type="button" class="btn btn-ghost" onclick="openAdmin()">Admin</button>
+        <button type="button" class="btn btn-ghost" onclick="closeModal('walletModal')">Close</button>
       </div>
       <div id="adminBox" style="display:none;margin-top:12px;"></div>
     </div>
@@ -251,17 +252,41 @@
     ];
     const ROUND_SECONDS = 120;
     let themeIdx = 0, soundOn = true, selectedIdx = null, roundPlayed = false, timeLeft = ROUND_SECONDS, timerId = null, dragState = null;
-    let state = JSON.parse(localStorage.getItem("hazari_showdown_v1") || "null") || { user:null, balance:0, totals:[0,0,0,0], reqs:[] };
+
+    function loadState(){
+      try {
+        return JSON.parse(localStorage.getItem("hazari_showdown_v2") || "null") || { user:null, balance:0, totals:[0,0,0,0], reqs:[] };
+      } catch(e){
+        return { user:null, balance:0, totals:[0,0,0,0], reqs:[] };
+      }
+    }
+    let state = loadState();
     let hands = [[],[],[],[]];
 
-    function save(){ localStorage.setItem("hazari_showdown_v1", JSON.stringify(state)); renderScores(); renderWallet(); renderUser(); }
-    function loginGmail(){
-      const email = document.getElementById("gmailInput").value.trim();
-      if(!email.includes("@")) return alert("সঠিক জিমেইল দিন");
-      state.user = email; save(); showGame();
+    function save(){
+      try { localStorage.setItem("hazari_showdown_v2", JSON.stringify(state)); } catch(e){}
+      renderScores(); renderWallet(); renderUser();
     }
-    function loginGuest(){ state.user = "Guest"; save(); showGame(); }
-    function logoutUser(){ clearInterval(timerId); state.user = null; save(); document.getElementById("gameScreen").classList.add("hidden"); document.getElementById("loginScreen").classList.remove("hidden"); }
+    function loginGmail(){
+      const inp = document.getElementById("gmailInput");
+      const email = (inp ? inp.value : "").trim();
+      if(!email || !email.includes("@")) { alert("সঠিক জিমেইল দিন"); return; }
+      state.user = email;
+      save();
+      showGame();
+    }
+    function loginGuest(){
+      state.user = "Guest";
+      save();
+      showGame();
+    }
+    function logoutUser(){
+      clearInterval(timerId);
+      state.user = null;
+      save();
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
     function showGame(){
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("gameScreen").classList.remove("hidden");
@@ -269,8 +294,10 @@
     }
     function renderUser(){
       const label = state.user || "Guest";
-      document.getElementById("userChip").textContent = label;
-      document.getElementById("userLabel").textContent = label;
+      const u1 = document.getElementById("userChip");
+      const u2 = document.getElementById("userLabel");
+      if(u1) u1.textContent = label;
+      if(u2) u2.textContent = label;
     }
     function tryLandscape(){
       if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
@@ -285,7 +312,8 @@
       }, 1000);
     }
     function updateTimerUI(){
-      document.getElementById("timerTxt").textContent = `${String(Math.floor(timeLeft/60)).padStart(2,"0")}:${String(timeLeft%60).padStart(2,"0")}`;
+      const el = document.getElementById("timerTxt");
+      if(el) el.textContent = `${String(Math.floor(timeLeft/60)).padStart(2,"0")}:${String(timeLeft%60).padStart(2,"0")}`;
     }
     function dealCards(){
       const deck = [];
@@ -295,9 +323,9 @@
       selectedIdx = null; roundPlayed = false;
       document.getElementById("readyBtn").textContent = "READY";
       document.getElementById("statusMsg").textContent = "২ মিনিটের মধ্যে কার্ড সাজিয়ে READY চাপুন";
-      document.getElementById("showdownGrid").classList.add("hidden");
-      document.getElementById("showdownGrid").innerHTML = "";
-      ["bot1Cards","bot2Cards","bot3Cards"].forEach(id=>document.getElementById(id).innerHTML="");
+      const grid = document.getElementById("showdownGrid");
+      grid.classList.add("hidden"); grid.innerHTML = "";
+      ["bot1Cards","bot2Cards","bot3Cards"].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=""; });
       renderHand(); startTimer();
     }
     function renderHand(){
@@ -313,7 +341,8 @@
     }
     function onCardPointerDown(e, idx){
       if(roundPlayed) return;
-      const el = e.currentTarget; el.setPointerCapture(e.pointerId);
+      const el = e.currentTarget;
+      try { el.setPointerCapture(e.pointerId); } catch(_){}
       dragState = { idx, startX:e.clientX, moved:false, el }; el.classList.add("dragging");
     }
     window.addEventListener("pointermove", (e)=>{
@@ -359,20 +388,4 @@
       return { cat:1, tie:[v[2],v[1],v[0]] };
     }
     function cmp3(a,b){
-      if(a.cat!==b.cat) return a.cat-b.cat;
-      for(let i=0;i<Math.max(a.tie.length,b.tie.length);i++){ const d=(a.tie[i]||0)-(b.tie[i]||0); if(d) return d; }
-      return 0;
-    }
-    function renderBotShow(id, cards){
-      document.getElementById(id).innerHTML = cards.map(c=>`<span class="mini-card ${c.s==="♥"||c.s==="♦"?"red":""}">${c.l}${c.s}</span>`).join("");
-    }
-    function onReadyClick(){ if(roundPlayed) return dealCards(); playRound(false); }
-    function playRound(isTimeout){
-      if(roundPlayed) return;
-      roundPlayed = true; clearInterval(timerId);
-      const names = ["You","Bot1","Bot2","Bot3"];
-      const pts = [0,0,0,0];
-      for(let p=1;p<4;p++) hands[p].sort((a,b)=>b.v-a.v);
-      renderBotShow("bot1Cards", hands[1]);
-      renderBotShow("bot2Cards", hands[2]);
-      renderBotShow("bot3Cards", h
+      if(a.cat!==b.cat) return
