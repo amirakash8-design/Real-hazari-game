@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HAZARI - Showdown Table</title>
+  <title>HAZARI - Fixed Login & Showdown</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #0f2027; color: #fff; }
     .hidden { display: none !important; }
 
-    /* Login Screen */
     .login-wrap {
       width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 50% 35%, #1d4e3d 0%, #0b1912 85%); padding: 16px;
@@ -24,11 +23,11 @@
       width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(245,197,66,0.35);
       background: #0b1b14; color: #fff; margin-bottom: 10px; font-size: 14px; user-select: text;
     }
+    .login-err { color: #fca5a5; font-size: 12px; min-height: 18px; margin-bottom: 6px; }
     .btn-full { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 800; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .btn-gold { background: linear-gradient(135deg, #f5c542, #c9971c); color: #111; }
     .btn-ghost-full { background: transparent; color: #dce8ef; border: 1px solid rgba(255,255,255,0.25); }
 
-    /* Table Scene */
     .table-scene {
       position: relative; width: 100vw; height: 100vh;
       background: radial-gradient(circle at 50% 45%, #1d3a4a 0%, #0d1b24 85%);
@@ -149,8 +148,9 @@
       <h1>♠️ HAZARI</h1>
       <p>জিমেইল দিয়ে লগইন করুন অথবা গেস্ট হিসেবে শুরু করুন</p>
       <input id="gmailInput" type="email" placeholder="আপনার জিমেইল লিখুন (যেমন: name@gmail.com)" />
-      <button type="button" class="btn-full btn-gold" onclick="loginGmail()">জিমেইল দিয়ে ঢুকুন</button>
-      <button type="button" class="btn-full btn-ghost-full" onclick="loginGuest()">গেস্ট হিসেবে খেলুন</button>
+      <div id="loginErr" class="login-err"></div>
+      <button id="gmailBtn" type="button" class="btn-full btn-gold">জিমেইল দিয়ে ঢুকুন</button>
+      <button id="guestBtn" type="button" class="btn-full btn-ghost-full">গেস্ট হিসেবে খেলুন</button>
     </div>
   </div>
 
@@ -158,72 +158,60 @@
     <div class="rotate-notice show" id="rotateNotice">
       <div style="font-size:40px;">📱↻</div>
       <h2 style="color:#f5c542;">ফোনটি ল্যান্ডস্কেপে ঘোরান</h2>
-      <button type="button" class="btn" onclick="tryLandscape()">Landscape Lock</button>
-      <button type="button" class="btn btn-ghost" onclick="document.getElementById('rotateNotice').classList.remove('show')">এভাবেই দেখুন</button>
+      <button id="landBtn" type="button" class="btn">Landscape Lock</button>
+      <button id="skipRotBtn" type="button" class="btn btn-ghost">এভাবেই দেখুন</button>
     </div>
 
     <div class="top-bar">
       <div class="icon-row">
-        <button type="button" class="circle-btn" title="Wallet / Deposit" onclick="openModal('walletModal')">🏠</button>
-        <button type="button" class="circle-btn" title="New Deal" onclick="dealCards()">↻</button>
+        <button id="walletBtn" type="button" class="circle-btn" title="Wallet / Deposit">🏠</button>
+        <button id="dealBtn" type="button" class="circle-btn" title="New Deal">↻</button>
         <div class="timer-pill" id="timerTxt">02:00</div>
         <div class="user-chip" id="userChip">Guest</div>
       </div>
       <div class="icon-row">
-        <button type="button" class="circle-btn" title="Logout" onclick="logoutUser()">⎋</button>
-        <button type="button" class="circle-btn" id="soundBtn" title="Sound" onclick="toggleSound()">🔊</button>
-        <button type="button" class="circle-btn" title="Theme" onclick="cycleTheme()">🎨</button>
+        <button id="logoutBtn" type="button" class="circle-btn" title="Logout">⎋</button>
+        <button id="soundBtn" type="button" class="circle-btn" title="Sound">🔊</button>
+        <button id="themeBtn" type="button" class="circle-btn" title="Theme">🎨</button>
       </div>
     </div>
 
     <div class="oval-wrap">
-      <div class="bot bot-top">
-        <div class="avatar">🧑🏻</div>
-        <div class="bot-name">Bot2</div>
-        <div class="bot-cards" id="bot2Cards"></div>
-      </div>
-      <div class="bot bot-left">
-        <div class="avatar">🧔🏻</div>
-        <div class="bot-name">Bot3</div>
-        <div class="bot-cards" id="bot3Cards"></div>
-      </div>
-      <div class="bot bot-right">
-        <div class="avatar">👨🏻</div>
-        <div class="bot-name">Bot1</div>
-        <div class="bot-cards" id="bot1Cards"></div>
-      </div>
+      <div class="bot bot-top"><div class="avatar">🧑🏻</div><div class="bot-name">Bot2</div><div class="bot-cards" id="bot2Cards"></div></div>
+      <div class="bot bot-left"><div class="avatar">🧔🏻</div><div class="bot-name">Bot3</div><div class="bot-cards" id="bot3Cards"></div></div>
+      <div class="bot bot-right"><div class="avatar">👨🏻</div><div class="bot-name">Bot1</div><div class="bot-cards" id="bot1Cards"></div></div>
 
       <div class="oval-table" id="tableFelt">
-        <button type="button" class="sheet-btn" title="Score Sheet" onclick="openModal('scoreModal')">📋</button>
+        <button id="sheetBtn" type="button" class="sheet-btn" title="Score Sheet">📋</button>
         <div class="oval-inner">
           <div class="watermark">HAZARI</div>
-          <button type="button" class="ready-btn" id="readyBtn" onclick="onReadyClick()">READY</button>
+          <button id="readyBtn" type="button" class="ready-btn">READY</button>
           <div id="statusMsg" style="font-size:12px;color:#eaffd0;font-weight:700;"></div>
           <div class="showdown-grid hidden" id="showdownGrid"></div>
         </div>
       </div>
     </div>
 
-    <button type="button" class="sort-btn" onclick="sortHand()">SORT</button>
+    <button id="sortBtn" type="button" class="sort-btn">SORT</button>
     <div class="hand-dock" id="handDock"></div>
   </div>
 
-  <div class="modal-backdrop" id="scoreModal" onclick="closeBackdrop(event,'scoreModal')">
+  <div class="modal-backdrop" id="scoreModal">
     <div class="modal">
       <h3>📊 Score Sheet</h3>
       <div id="scoreList"></div>
       <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('scoreModal')">Close</button>
+        <button id="closeScoreBtn" type="button" class="btn btn-ghost">Close</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="walletModal" onclick="closeBackdrop(event,'walletModal')">
+  <div class="modal-backdrop" id="walletModal">
     <div class="modal">
       <h3>💰 Balance & Manual Deposit</h3>
       <div class="row"><span>User</span><strong id="userLabel">-</strong></div>
       <div class="row"><span>Balance</span><strong id="balLabel">0.00 USDT</strong></div>
-      <select id="netSel" onchange="updateAddr()">
+      <select id="netSel">
         <option value="USDT_BEP20">USDT (BEP20)</option>
         <option value="USDT_TRC20">USDT (TRC20)</option>
         <option value="BNB_BEP20">BNB (BEP20)</option>
@@ -232,160 +220,162 @@
       <input id="amtInp" type="number" placeholder="Amount (USDT)" />
       <input id="txInp" type="text" placeholder="TxID / Hash" />
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn" onclick="submitDeposit()">Submit</button>
-        <button type="button" class="btn btn-ghost" onclick="openAdmin()">Admin</button>
-        <button type="button" class="btn btn-ghost" onclick="closeModal('walletModal')">Close</button>
+        <button id="depSubmitBtn" type="button" class="btn">Submit</button>
+        <button id="adminBtn" type="button" class="btn btn-ghost">Admin</button>
+        <button id="closeWalletBtn" type="button" class="btn btn-ghost">Close</button>
       </div>
       <div id="adminBox" style="display:none;margin-top:12px;"></div>
     </div>
   </div>
 
   <script>
-    const WALLETS = { USDT_BEP20:"0xYOUR_BEP20_ADDRESS", USDT_TRC20:"TYOUR_TRC20_ADDRESS", BNB_BEP20:"0xYOUR_BNB_ADDRESS" };
-    const ADMIN_PIN = "1234";
-    const SUITS = ["♠","♥","♦","♣"];
-    const RANKS = [["2",2],["3",3],["4",4],["5",5],["6",6],["7",7],["8",8],["9",9],["10",10],["J",11],["Q",12],["K",13],["A",14]];
-    const THEMES = [
-      "radial-gradient(circle at 50% 35%, #2bb673 0%, #0e7a5d 55%, #083b3a 100%)",
-      "radial-gradient(circle at 50% 35%, #2596be 0%, #12567a 55%, #082438 100%)",
-      "radial-gradient(circle at 50% 35%, #b84a39 0%, #732219 55%, #330b08 100%)"
-    ];
-    const ROUND_SECONDS = 120;
-    let themeIdx = 0, soundOn = true, selectedIdx = null, roundPlayed = false, timeLeft = ROUND_SECONDS, timerId = null, dragState = null;
+    (function () {
+      const WALLETS = { USDT_BEP20:"0xYOUR_BEP20_ADDRESS", USDT_TRC20:"TYOUR_TRC20_ADDRESS", BNB_BEP20:"0xYOUR_BNB_ADDRESS" };
+      const ADMIN_PIN = "1234";
+      const SUITS = ["♠","♥","♦","♣"];
+      const RANKS = [["2",2],["3",3],["4",4],["5",5],["6",6],["7",7],["8",8],["9",9],["10",10],["J",11],["Q",12],["K",13],["A",14]];
+      const THEMES = [
+        "radial-gradient(circle at 50% 35%, #2bb673 0%, #0e7a5d 55%, #083b3a 100%)",
+        "radial-gradient(circle at 50% 35%, #2596be 0%, #12567a 55%, #082438 100%)",
+        "radial-gradient(circle at 50% 35%, #b84a39 0%, #732219 55%, #330b08 100%)"
+      ];
+      const ROUND_SECONDS = 120;
 
-    function loadState(){
-      try {
-        return JSON.parse(localStorage.getItem("hazari_showdown_v2") || "null") || { user:null, balance:0, totals:[0,0,0,0], reqs:[] };
-      } catch(e){
-        return { user:null, balance:0, totals:[0,0,0,0], reqs:[] };
+      let memState = { user:null, balance:0, totals:[0,0,0,0], reqs:[] };
+      function loadState(){
+        try {
+          const raw = localStorage.getItem("hazari_showdown_v3");
+          if(raw) return JSON.parse(raw);
+        } catch(e){}
+        return memState;
       }
-    }
-    let state = loadState();
-    let hands = [[],[],[],[]];
+      let state = loadState();
+      let themeIdx = 0, soundOn = true, selectedIdx = null, roundPlayed = false, timeLeft = ROUND_SECONDS, timerId = null, dragState = null;
+      let hands = [[],[],[],[]];
 
-    function save(){
-      try { localStorage.setItem("hazari_showdown_v2", JSON.stringify(state)); } catch(e){}
-      renderScores(); renderWallet(); renderUser();
-    }
-    function loginGmail(){
-      const inp = document.getElementById("gmailInput");
-      const email = (inp ? inp.value : "").trim();
-      if(!email || !email.includes("@")) { alert("সঠিক জিমেইল দিন"); return; }
-      state.user = email;
-      save();
-      showGame();
-    }
-    function loginGuest(){
-      state.user = "Guest";
-      save();
-      showGame();
-    }
-    function logoutUser(){
-      clearInterval(timerId);
-      state.user = null;
-      save();
-      document.getElementById("gameScreen").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
-    }
-    function showGame(){
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("gameScreen").classList.remove("hidden");
-      renderUser(); renderScores(); renderWallet(); dealCards();
-    }
-    function renderUser(){
-      const label = state.user || "Guest";
-      const u1 = document.getElementById("userChip");
-      const u2 = document.getElementById("userLabel");
-      if(u1) u1.textContent = label;
-      if(u2) u2.textContent = label;
-    }
-    function tryLandscape(){
-      if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
-      if(screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(()=>{});
-    }
-    function startTimer(){
-      clearInterval(timerId); timeLeft = ROUND_SECONDS; updateTimerUI();
-      timerId = setInterval(()=>{
+      function save(){
+        memState = state;
+        try { localStorage.setItem("hazari_showdown_v3", JSON.stringify(state)); } catch(e){}
+        renderScores(); renderWallet(); renderUser();
+      }
+      function setErr(msg){
+        const el = document.getElementById("loginErr");
+        if(el) el.textContent = msg || "";
+      }
+      function enterGame(userLabel){
+        state.user = userLabel;
+        setErr("");
+        save();
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("gameScreen").classList.remove("hidden");
+        dealCards();
+      }
+      function logoutUser(){
+        clearInterval(timerId);
+        state.user = null;
+        save();
+        document.getElementById("gameScreen").classList.add("hidden");
+        document.getElementById("loginScreen").classList.remove("hidden");
+      }
+      function renderUser(){
+        const label = state.user || "Guest";
+        const u1 = document.getElementById("userChip");
+        const u2 = document.getElementById("userLabel");
+        if(u1) u1.textContent = label;
+        if(u2) u2.textContent = label;
+      }
+      function tryLandscape(){
+        try { if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){}
+        try { if(screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(()=>{}); } catch(e){}
+      }
+      function startTimer(){
+        clearInterval(timerId); timeLeft = ROUND_SECONDS; updateTimerUI();
+        timerId = setInterval(()=>{
+          if(roundPlayed) return;
+          timeLeft--; updateTimerUI();
+          if(timeLeft <= 0){ clearInterval(timerId); playRound(true); }
+        }, 1000);
+      }
+      function updateTimerUI(){
+        const el = document.getElementById("timerTxt");
+        if(el) el.textContent = `${String(Math.floor(timeLeft/60)).padStart(2,"0")}:${String(timeLeft%60).padStart(2,"0")}`;
+      }
+      function dealCards(){
+        const deck = [];
+        for(const s of SUITS) for(const [l,v] of RANKS) deck.push({s,l,v});
+        for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
+        hands = [deck.slice(0,13), deck.slice(13,26), deck.slice(26,39), deck.slice(39,52)];
+        selectedIdx = null; roundPlayed = false;
+        document.getElementById("readyBtn").textContent = "READY";
+        document.getElementById("statusMsg").textContent = "২ মিনিটের মধ্যে কার্ড সাজিয়ে READY চাপুন";
+        const grid = document.getElementById("showdownGrid");
+        grid.classList.add("hidden"); grid.innerHTML = "";
+        ["bot1Cards","bot2Cards","bot3Cards"].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=""; });
+        renderHand(); startTimer();
+      }
+      function renderHand(){
+        const dock = document.getElementById("handDock");
+        dock.innerHTML = hands[0].map((c,i)=>{
+          const red = c.s==="♥"||c.s==="♦" ? "red" : "";
+          const sel = selectedIdx===i ? "selected" : "";
+          return `<div class="card ${red} ${sel}" data-idx="${i}">
+            <div class="card-top">${c.l}<br>${c.s}</div>
+            <div class="card-center">${c.s}</div><div></div>
+          </div>`;
+        }).join("");
+        dock.querySelectorAll(".card").forEach((el, i)=>{
+          el.addEventListener("pointerdown", (e)=>onCardPointerDown(e, i));
+        });
+      }
+      function onCardPointerDown(e, idx){
         if(roundPlayed) return;
-        timeLeft--; updateTimerUI();
-        if(timeLeft <= 0){ clearInterval(timerId); playRound(true); }
-      }, 1000);
-    }
-    function updateTimerUI(){
-      const el = document.getElementById("timerTxt");
-      if(el) el.textContent = `${String(Math.floor(timeLeft/60)).padStart(2,"0")}:${String(timeLeft%60).padStart(2,"0")}`;
-    }
-    function dealCards(){
-      const deck = [];
-      for(const s of SUITS) for(const [l,v] of RANKS) deck.push({s,l,v});
-      for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
-      hands = [deck.slice(0,13), deck.slice(13,26), deck.slice(26,39), deck.slice(39,52)];
-      selectedIdx = null; roundPlayed = false;
-      document.getElementById("readyBtn").textContent = "READY";
-      document.getElementById("statusMsg").textContent = "২ মিনিটের মধ্যে কার্ড সাজিয়ে READY চাপুন";
-      const grid = document.getElementById("showdownGrid");
-      grid.classList.add("hidden"); grid.innerHTML = "";
-      ["bot1Cards","bot2Cards","bot3Cards"].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=""; });
-      renderHand(); startTimer();
-    }
-    function renderHand(){
-      const dock = document.getElementById("handDock");
-      dock.innerHTML = hands[0].map((c,i)=>{
-        const red = c.s==="♥"||c.s==="♦" ? "red" : "";
-        const sel = selectedIdx===i ? "selected" : "";
-        return `<div class="card ${red} ${sel}" data-idx="${i}" onpointerdown="onCardPointerDown(event,${i})">
-          <div class="card-top">${c.l}<br>${c.s}</div>
-          <div class="card-center">${c.s}</div><div></div>
-        </div>`;
-      }).join("");
-    }
-    function onCardPointerDown(e, idx){
-      if(roundPlayed) return;
-      const el = e.currentTarget;
-      try { el.setPointerCapture(e.pointerId); } catch(_){}
-      dragState = { idx, startX:e.clientX, moved:false, el }; el.classList.add("dragging");
-    }
-    window.addEventListener("pointermove", (e)=>{
-      if(!dragState) return;
-      const dx = e.clientX - dragState.startX;
-      if(Math.abs(dx) > 8) dragState.moved = true;
-      dragState.el.style.transform = `translate(${dx}px, -24px) scale(1.06)`;
-      const dock = document.getElementById("handDock");
-      const cards = [...dock.querySelectorAll(".card")];
-      const target = cards.find((c,i)=>{ if(i===dragState.idx) return false; const r=c.getBoundingClientRect(); return e.clientX>=r.left && e.clientX<=r.right; });
-      if(target){
-        const toIdx = Number(target.dataset.idx);
-        const [item] = hands[0].splice(dragState.idx, 1);
-        hands[0].splice(toIdx, 0, item);
-        dragState.idx = toIdx; dragState.startX = e.clientX;
-        renderHand();
-        const fresh = dock.querySelectorAll(".card")[toIdx];
-        if(fresh){ fresh.classList.add("dragging"); dragState.el = fresh; }
+        const el = e.currentTarget;
+        try { el.setPointerCapture(e.pointerId); } catch(_){}
+        dragState = { idx, startX:e.clientX, moved:false, el };
+        el.classList.add("dragging");
       }
-    });
-    window.addEventListener("pointerup", ()=>{
-      if(!dragState) return;
-      const wasMoved = dragState.moved, idx = dragState.idx;
-      dragState.el.classList.remove("dragging"); dragState.el.style.transform = ""; dragState = null;
-      if(!wasMoved){
-        if(selectedIdx===null) selectedIdx = idx;
-        else { [hands[0][selectedIdx], hands[0][idx]] = [hands[0][idx], hands[0][selectedIdx]]; selectedIdx = null; }
-        renderHand();
+      window.addEventListener("pointermove", (e)=>{
+        if(!dragState) return;
+        const dx = e.clientX - dragState.startX;
+        if(Math.abs(dx) > 8) dragState.moved = true;
+        dragState.el.style.transform = `translate(${dx}px, -24px) scale(1.06)`;
+        const dock = document.getElementById("handDock");
+        const cards = [...dock.querySelectorAll(".card")];
+        const target = cards.find((c,i)=>{ if(i===dragState.idx) return false; const r=c.getBoundingClientRect(); return e.clientX>=r.left && e.clientX<=r.right; });
+        if(target){
+          const toIdx = Number(target.dataset.idx);
+          const [item] = hands[0].splice(dragState.idx, 1);
+          hands[0].splice(toIdx, 0, item);
+          dragState.idx = toIdx; dragState.startX = e.clientX;
+          renderHand();
+          const fresh = dock.querySelectorAll(".card")[toIdx];
+          if(fresh){ fresh.classList.add("dragging"); dragState.el = fresh; }
+        }
+      });
+      window.addEventListener("pointerup", ()=>{
+        if(!dragState) return;
+        const wasMoved = dragState.moved, idx = dragState.idx;
+        dragState.el.classList.remove("dragging"); dragState.el.style.transform = ""; dragState = null;
+        if(!wasMoved){
+          if(selectedIdx===null) selectedIdx = idx;
+          else { [hands[0][selectedIdx], hands[0][idx]] = [hands[0][idx], hands[0][selectedIdx]]; selectedIdx = null; }
+          renderHand();
+        }
+      });
+      function sortHand(){ hands[0].sort((a,b)=> b.v - a.v || a.s.localeCompare(b.s)); selectedIdx = null; renderHand(); }
+      function eval3(cards){
+        const v = cards.map(c=>c.v).sort((a,b)=>a-b);
+        const suitEq = cards.every(c=>c.s===cards[0].s);
+        const isA23 = v[0]===2 && v[1]===3 && v[2]===14;
+        const isSeq = isA23 || (v[1]===v[0]+1 && v[2]===v[1]+1);
+        const high = isA23 ? 3.5 : v[2];
+        if(v[0]===v[2]) return { cat:6, tie:[v[0]] };
+        if(isSeq && suitEq) return { cat:5, tie:[high] };
+        if(isSeq) return { cat:4, tie:[high] };
+        if(suitEq) return { cat:3, tie:[v[2],v[1],v[0]] };
+        if(v[0]===v[1]||v[1]===v[2]) return { cat:2, tie:[v[1], v[0]===v[1]?v[2]:v[0]] };
+        return { cat:1, tie:[v[2],v[1],v[0]] };
       }
-    });
-    function sortHand(){ hands[0].sort((a,b)=> b.v - a.v || a.s.localeCompare(b.s)); selectedIdx = null; renderHand(); }
-    function eval3(cards){
-      const v = cards.map(c=>c.v).sort((a,b)=>a-b);
-      const suitEq = cards.every(c=>c.s===cards[0].s);
-      const isA23 = v[0]===2 && v[1]===3 && v[2]===14;
-      const isSeq = isA23 || (v[1]===v[0]+1 && v[2]===v[1]+1);
-      const high = isA23 ? 3.5 : v[2];
-      if(v[0]===v[2]) return { cat:6, tie:[v[0]] };
-      if(isSeq && suitEq) return { cat:5, tie:[high] };
-      if(isSeq) return { cat:4, tie:[high] };
-      if(suitEq) return { cat:3, tie:[v[2],v[1],v[0]] };
-      if(v[0]===v[1]||v[1]===v[2]) return { cat:2, tie:[v[1], v[0]===v[1]?v[2]:v[0]] };
-      return { cat:1, tie:[v[2],v[1],v[0]] };
-    }
-    function cmp3(a,b){
-      if(a.cat!==b.cat) return
+      function cmp3(a,b){
+        if(a.cat!==b.cat) return a.cat-b.cat;
+        for(let i=0;i<Math.max(a.tie.length,b.tie.length);i++){ const d=(a.tie[i]||0)-(b.tie[i]||0); if(d) return d
