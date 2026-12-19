@@ -3,380 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HAZARI - Landscape Showdown</title>
+  <title>HAZARI - FORCE_LOGIN_OK</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #0f2027; color: #fff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    html, body { width: 100%; height: 100%; background: #0b1912; color: #fff; overflow: hidden; }
     .hidden { display: none !important; }
+    #loginBox {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #1d4e3d, #09140e); padding: 16px; z-index: 9999;
+    }
+    .card-box {
+      width: min(380px, 100%); background: #132a1f; border: 1px solid #f5c542;
+      border-radius: 16px; padding: 20px; text-align: center;
+    }
+    .card-box h1 { color: #f5c542; margin-bottom: 8px; }
+    .card-box input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #556;
+      background: #09140e; color: #fff; margin: 10px 0; font-size: 15px;
+    }
+    .btn { width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 8px; }
+    .gold { background: #f5c542; color: #111; }
+    .ghost { background: #1e3a2d; color: #fff; border: 1px solid #789; }
+    #msg { color: #fde047; font-size: 13px; min-height: 20px; margin-top: 6px; }
 
-    .login-wrap {
-      width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, #1d4e3d 0%, #0b1912 85%); padding: 16px;
+    #gameBox {
+      position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+      background: radial-gradient(circle at 50% 45%, #1d3a4a, #0b161d); padding: 10px;
     }
-    .login-card {
-      width: min(400px, 100%); background: rgba(19, 42, 31, 0.96); border: 1px solid rgba(245,197,66,0.38);
-      border-radius: 18px; padding: 22px; text-align: center; box-shadow: 0 14px 35px rgba(0,0,0,0.55);
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill { background: #11222c; border: 1px solid #f5c542; color: #f5c542; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    .small-btn { background: #234155; color: #fff; border: 1px solid #689; padding: 7px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .table-oval {
+      margin: auto; width: min(86vw, 720px); height: min(46vh, 260px); border-radius: 999px;
+      background: radial-gradient(circle at 50% 35%, #2bb673, #0e7a5d 60%, #073837);
+      border: 8px solid #081014; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px;
     }
-    .login-card h1 { color: #f5c542; font-size: 24px; margin-bottom: 6px; }
-    .login-card p { color: #b7d1c3; font-size: 13px; margin-bottom: 14px; }
-    .login-card input {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(245,197,66,0.35);
-      background: #0b1b14; color: #fff; margin-bottom: 10px; font-size: 14px; user-select: text;
+    .ready { background: #84cc16; color: #111; border: none; padding: 10px 26px; border-radius: 10px; font-weight: 900; font-size: 16px; cursor: pointer; }
+    .show { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 92%; font-size: 12px; }
+    .show div { background: rgba(0,0,0,0.45); padding: 4px 8px; border-radius: 6px; }
+    .hand { display: flex; justify-content: center; align-items: flex-end; height: 112px; }
+    .c {
+      width: 62px; height: 98px; background: #fff; color: #111; border-radius: 8px;
+      margin-left: -22px; padding: 5px; font-weight: 800; border: 1px solid #ccc; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .login-err { color: #fca5a5; font-size: 12px; min-height: 18px; margin-bottom: 6px; }
-    .btn-full { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 800; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
-    .btn-gold { background: linear-gradient(135deg, #f5c542, #c9971c); color: #111; }
-    .btn-ghost-full { background: transparent; color: #dce8ef; border: 1px solid rgba(255,255,255,0.25); }
-
-    .table-scene {
-      position: relative; width: 100vw; height: 100vh;
-      background: radial-gradient(circle at 50% 45%, #1d3a4a 0%, #0d1b24 85%);
-      display: flex; flex-direction: column; justify-content: space-between; padding: 8px 12px 6px;
-    }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; z-index: 20; gap: 8px; }
-    .icon-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .circle-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(35, 65, 85, 0.82); color: #e8f1f5; font-size: 16px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .user-chip {
-      background: rgba(9, 17, 22, 0.82); border: 1px solid rgba(245,197,66,0.45); color: #f5c542;
-      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; max-width: 170px;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .timer-pill {
-      background: rgba(9, 17, 22, 0.88); border: 1px solid #f5c542; color: #f5c542;
-      padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 14px;
-    }
-    .oval-wrap { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
-    .oval-table {
-      position: relative; width: min(84vw, 760px); height: min(50vh, 280px);
-      border-radius: 999px;
-      background: radial-gradient(circle at 50% 35%, #2bb673 0%, #0e7a5d 55%, #083b3a 100%);
-      border: 9px solid #091116;
-      box-shadow: inset 0 0 35px rgba(0,0,0,0.55), 0 14px 35px rgba(0,0,0,0.6);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .oval-inner {
-      width: 92%; height: 80%; border-radius: 999px;
-      border: 2px solid rgba(255,255,255,0.14);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px;
-    }
-    .watermark { font-size: clamp(20px, 4vw, 40px); font-weight: 900; letter-spacing: 5px; color: rgba(255,255,255,0.14); }
-    .ready-btn {
-      background: linear-gradient(180deg, #b6d433 0%, #769c14 100%);
-      color: #fff; font-weight: 800; font-size: 15px; letter-spacing: 1px;
-      padding: 8px 24px; border-radius: 11px; border: 2px solid #d9f06a;
-      box-shadow: 0 4px 0 #486308, 0 8px 16px rgba(0,0,0,0.4); cursor: pointer;
-    }
-    .showdown-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px;
-      width: 88%; max-width: 520px; font-size: 11px; line-height: 1.25;
-    }
-    .show-item {
-      background: rgba(5, 22, 17, 0.75); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 6px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .bot { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 15; }
-    .bot-top { top: -20px; left: 50%; transform: translateX(-50%); }
-    .bot-left { left: 2%; top: 44%; transform: translateY(-50%); }
-    .bot-right { right: 2%; top: 44%; transform: translateY(-50%); }
-    .avatar {
-      width: 50px; height: 50px; border-radius: 50%; background: #f2d5b3;
-      border: 3px solid #d8e6ec; display: flex; align-items: center; justify-content: center; font-size: 24px;
-    }
-    .bot-name { font-size: 12px; font-weight: 700; color: #dbe9f0; text-shadow: 0 2px 4px #000; }
-    .bot-cards { display: flex; gap: 2px; max-width: 125px; flex-wrap: wrap; justify-content: center; }
-    .mini-card {
-      background: #fff; color: #111; font-size: 9px; font-weight: 800;
-      padding: 1px 3px; border-radius: 3px; border: 1px solid #cbd5e1;
-    }
-    .mini-card.red { color: #d62828; }
-    .sheet-btn {
-      position: absolute; right: 8%; top: 18%; width: 32px; height: 40px; border-radius: 6px;
-      background: #f4f6f8; color: #1d2b36; border: none; font-size: 16px; cursor: pointer;
-    }
-    .sort-btn {
-      position: fixed; right: 14px; bottom: 124px; z-index: 25;
-      background: rgba(30, 52, 68, 0.88); color: #dce8ef; border: 1px solid rgba(255,255,255,0.25);
-      padding: 7px 16px; border-radius: 10px; font-weight: 700; cursor: pointer;
-    }
-    .hand-dock {
-      position: relative; width: 100%; height: 116px; display: flex; justify-content: center; align-items: flex-end; z-index: 20;
-      touch-action: none;
-    }
-    .card {
-      position: relative; width: 68px; height: 106px; border-radius: 8px;
-      background: #fcfcfd; color: #14191f; border: 1px solid #cfd6dd;
-      margin-left: -24px; box-shadow: -3px 4px 10px rgba(0,0,0,0.45);
-      cursor: grab; transition: transform 0.14s ease; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 5px; touch-action: none;
-    }
-    .card:first-child { margin-left: 0; }
-    .card.red { color: #d62828; }
-    .card.selected { transform: translateY(-20px); border-color: #f5c542; }
-    .card.dragging { z-index: 60; transform: translateY(-24px) scale(1.06); cursor: grabbing; }
-    .card-top { font-weight: 800; font-size: 14px; line-height: 1.05; }
-    .card-center { font-size: 26px; text-align: center; line-height: 1; }
-
-    .rotate-notice {
-      position: fixed; inset: 0; background: rgba(9, 17, 22, 0.96); z-index: 200;
-      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px;
-    }
-    @media (orientation: portrait) and (max-width: 900px) { .rotate-notice.show { display: flex; } }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
-      align-items: center; justify-content: center; z-index: 100; padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: min(520px, 100%); max-height: 85vh; overflow-y: auto;
-      background: #132633; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 18px;
-    }
-    .modal h3 { color: #f5c542; margin-bottom: 10px; }
-    .row { display: flex; justify-content: space-between; padding: 8px 10px; background: #0c1922; border-radius: 8px; margin-bottom: 7px; font-size: 14px; }
-    .btn { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; background: #f5c542; color: #111; }
-    .btn-ghost { background: transparent; color: #cfe0e8; border: 1px solid rgba(255,255,255,0.2); }
-    .modal input, .modal select { width: 100%; padding: 9px; margin: 6px 0 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #0c1922; color: #fff; user-select: text; }
+    .c:first-child { margin-left: 0; }
+    .c.red { color: #dc2626; }
+    .c.sel { transform: translateY(-18px); border-color: #f5c542; }
   </style>
 </head>
 <body>
-  <div id="loginScreen" class="login-wrap">
-    <div class="login-card">
+  <div id="loginBox">
+    <div class="card-box">
       <h1>♠️ HAZARI</h1>
-      <p>জিমেইল দিয়ে লগইন করুন অথবা গেস্ট হিসেবে শুরু করুন</p>
-      <input id="gmailInput" type="email" placeholder="আপনার জিমেইল লিখুন (যেমন: name@gmail.com)" />
-      <div id="loginErr" class="login-err"></div>
-      <button id="gmailBtn" type="button" class="btn-full btn-gold">জিমেইল দিয়ে ঢুকুন</button>
-      <button id="guestBtn" type="button" class="btn-full btn-ghost-full">গেস্ট হিসেবে খেলুন</button>
+      <p style="font-size:13px;color:#cbd5e1;">জিমেইল বা গেস্ট দিয়ে ঢুকুন</p>
+      <input id="emailInp" type="email" placeholder="name@gmail.com" />
+      <button id="btnGmail" type="button" class="btn gold">জিমেইল দিয়ে ঢুকুন</button>
+      <button id="btnGuest" type="button" class="btn ghost">গেস্ট হিসেবে খেলুন</button>
+      <div id="msg"></div>
     </div>
   </div>
 
-  <div id="gameScreen" class="table-scene hidden">
-    <div class="rotate-notice show" id="rotateNotice">
-      <div style="font-size:40px;">📱↻</div>
-      <h2 style="color:#f5c542;">ফোনটি ল্যান্ডস্কেপে ঘোরান</h2>
-      <button id="landBtn" type="button" class="btn">Landscape Lock</button>
-      <button id="skipRotBtn" type="button" class="btn btn-ghost">এভাবেই দেখুন</button>
-    </div>
-
-    <div class="top-bar">
-      <div class="icon-row">
-        <button id="walletBtn" type="button" class="circle-btn" title="Wallet / Deposit">🏠</button>
-        <button id="dealBtn" type="button" class="circle-btn" title="New Deal">↻</button>
-        <div class="timer-pill" id="timerTxt">02:00</div>
-        <div class="user-chip" id="userChip">Guest</div>
-      </div>
-      <div class="icon-row">
-        <button id="logoutBtn" type="button" class="circle-btn" title="Logout">⎋</button>
-        <button id="soundBtn" type="button" class="circle-btn" title="Sound">🔊</button>
-        <button id="themeBtn" type="button" class="circle-btn" title="Theme">🎨</button>
+  <div id="gameBox" class="hidden">
+    <div class="bar">
+      <div class="pill" id="who">User: Guest</div>
+      <div class="pill" id="timer">02:00</div>
+      <div>
+        <button id="btnSort" type="button" class="small-btn">SORT</button>
+        <button id="btnDeal" type="button" class="small-btn">NEW DEAL</button>
+        <button id="btnOut" type="button" class="small-btn">LOGOUT</button>
       </div>
     </div>
 
-    <div class="oval-wrap">
-      <div class="bot bot-top"><div class="avatar">🧑🏻</div><div class="bot-name">Bot2</div><div class="bot-cards" id="bot2Cards"></div></div>
-      <div class="bot bot-left"><div class="avatar">🧔🏻</div><div class="bot-name">Bot3</div><div class="bot-cards" id="bot3Cards"></div></div>
-      <div class="bot bot-right"><div class="avatar">👨🏻</div><div class="bot-name">Bot1</div><div class="bot-cards" id="bot1Cards"></div></div>
-
-      <div class="oval-table" id="tableFelt">
-        <button id="sheetBtn" type="button" class="sheet-btn" title="Score Sheet">📋</button>
-        <div class="oval-inner">
-          <div class="watermark">HAZARI</div>
-          <button id="readyBtn" type="button" class="ready-btn">READY</button>
-          <div id="statusMsg" style="font-size:12px;color:#eaffd0;font-weight:700;"></div>
-          <div class="showdown-grid hidden" id="showdownGrid"></div>
-        </div>
-      </div>
+    <div class="table-oval">
+      <div id="botsPreview" style="font-size:12px;color:#ecfccb;text-align:center;"></div>
+      <button id="btnReady" type="button" class="ready">READY</button>
+      <div id="status" style="font-size:13px;font-weight:700;">কার্ড সাজিয়ে READY চাপুন</div>
+      <div id="showGrid" class="show hidden"></div>
     </div>
 
-    <button id="sortBtn" type="button" class="sort-btn">SORT</button>
-    <div class="hand-dock" id="handDock"></div>
-  </div>
-
-  <div class="modal-backdrop" id="scoreModal">
-    <div class="modal">
-      <h3>📊 Score Sheet</h3>
-      <div id="scoreList"></div>
-      <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-        <button id="closeScoreBtn" type="button" class="btn btn-ghost">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="walletModal">
-    <div class="modal">
-      <h3>💰 Balance & Manual Deposit</h3>
-      <div class="row"><span>User</span><strong id="userLabel">-</strong></div>
-      <div class="row"><span>Balance</span><strong id="balLabel">0.00 USDT</strong></div>
-      <select id="netSel">
-        <option value="USDT_BEP20">USDT (BEP20)</option>
-        <option value="USDT_TRC20">USDT (TRC20)</option>
-        <option value="BNB_BEP20">BNB (BEP20)</option>
-      </select>
-      <div class="row"><span id="addrLabel" style="word-break:break-all;">0xYOUR_BEP20_ADDRESS</span></div>
-      <input id="amtInp" type="number" placeholder="Amount (USDT)" />
-      <input id="txInp" type="text" placeholder="TxID / Hash" />
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="depSubmitBtn" type="button" class="btn">Submit</button>
-        <button id="adminBtn" type="button" class="btn btn-ghost">Admin</button>
-        <button id="closeWalletBtn" type="button" class="btn btn-ghost">Close</button>
-      </div>
-      <div id="adminBox" style="display:none;margin-top:12px;"></div>
-    </div>
+    <div id="hand" class="hand"></div>
   </div>
 
   <script>
     (function () {
-      const WALLETS = { USDT_BEP20:"0xYOUR_BEP20_ADDRESS", USDT_TRC20:"TYOUR_TRC20_ADDRESS", BNB_BEP20:"0xYOUR_BNB_ADDRESS" };
-      const ADMIN_PIN = "1234";
-      const SUITS = ["♠","♥","♦","♣"];
-      const RANKS = [["2",2],["3",3],["4",4],["5",5],["6",6],["7",7],["8",8],["9",9],["10",10],["J",11],["Q",12],["K",13],["A",14]];
-      const THEMES = [
-        "radial-gradient(circle at 50% 35%, #2bb673 0%, #0e7a5d 55%, #083b3a 100%)",
-        "radial-gradient(circle at 50% 35%, #2596be 0%, #12567a 55%, #082438 100%)",
-        "radial-gradient(circle at 50% 35%, #b84a39 0%, #732219 55%, #330b08 100%)"
-      ];
-      const ROUND_SECONDS = 120;
+      var SUITS = ["♠","♥","♦","♣"];
+      var RANKS = [["2",2],["3",3],["4",4],["5",5],["6",6],["7",7],["8",8],["9",9],["10",10],["J",11],["Q",12],["K",13],["A",14]];
+      var hands = [[],[],[],[]], sel = null, done = false, sec = 120, iv = null;
+      var totals = [0,0,0,0];
 
-      let memState = { user:null, balance:0, totals:[0,0,0,0], reqs:[] };
-      function loadState(){
-        try {
-          const raw = localStorage.getItem("hazari_showdown_v4");
-          if(raw) return JSON.parse(raw);
-        } catch(e){}
-        return memState;
-      }
-      let state = loadState();
-      let themeIdx = 0, soundOn = true, selectedIdx = null, roundPlayed = false, timeLeft = ROUND_SECONDS, timerId = null, dragState = null;
-      let hands = [[],[],[],[]];
+      function $(id) { return document.getElementById(id); }
 
-      function save(){
-        memState = state;
-        try { localStorage.setItem("hazari_showdown_v4", JSON.stringify(state)); } catch(e){}
-        renderScores(); renderWallet(); renderUser();
+      function openGame(userName) {
+        $("who").textContent = "User: " + userName;
+        $("loginBox").classList.add("hidden");
+        $("gameBox").classList.remove("hidden");
+        deal();
       }
-      function setErr(msg){
-        const el = document.getElementById("loginErr");
-        if(el) el.textContent = msg || "";
-      }
-      function enterGame(userLabel){
-        state.user = userLabel;
-        setErr("");
-        save();
-        document.getElementById("loginScreen").classList.add("hidden");
-        document.getElementById("gameScreen").classList.remove("hidden");
-        dealCards();
-      }
-      function logoutUser(){
-        clearInterval(timerId);
-        state.user = null;
-        save();
-        document.getElementById("gameScreen").classList.add("hidden");
-        document.getElementById("loginScreen").classList.remove("hidden");
-      }
-      function renderUser(){
-        const label = state.user || "Guest";
-        const u1 = document.getElementById("userChip");
-        const u2 = document.getElementById("userLabel");
-        if(u1) u1.textContent = label;
-        if(u2) u2.textContent = label;
-      }
-      function tryLandscape(){
-        try { if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){}
-        try { if(screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(()=>{}); } catch(e){}
-      }
-      function startTimer(){
-        clearInterval(timerId); timeLeft = ROUND_SECONDS; updateTimerUI();
-        timerId = setInterval(()=>{
-          if(roundPlayed) return;
-          timeLeft--; updateTimerUI();
-          if(timeLeft <= 0){ clearInterval(timerId); playRound(true); }
+
+      function startTimer() {
+        clearInterval(iv);
+        sec = 120;
+        updateTimer();
+        iv = setInterval(function () {
+          if (done) return;
+          sec--;
+          updateTimer();
+          if (sec <= 0) { clearInterval(iv); showdown(true); }
         }, 1000);
       }
-      function updateTimerUI(){
-        const el = document.getElementById("timerTxt");
-        if(el) el.textContent = `${String(Math.floor(timeLeft/60)).padStart(2,"0")}:${String(timeLeft%60).padStart(2,"0")}`;
+
+      function updateTimer() {
+        var m = String(Math.floor(sec / 60)).padStart(2, "0");
+        var s = String(sec % 60).padStart(2, "0");
+        $("timer").textContent = m + ":" + s;
       }
-      function dealCards(){
-        const deck = [];
-        for(const s of SUITS) for(const [l,v] of RANKS) deck.push({s,l,v});
-        for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
+
+      function deal() {
+        var deck = [];
+        for (var i = 0; i < SUITS.length; i++) {
+          for (var j = 0; j < RANKS.length; j++) deck.push({ s: SUITS[i], l: RANKS[j][0], v: RANKS[j][1] });
+        }
+        for (var k = deck.length - 1; k > 0; k--) {
+          var r = Math.floor(Math.random() * (k + 1));
+          var t = deck[k]; deck[k] = deck[r]; deck[r] = t;
+        }
         hands = [deck.slice(0,13), deck.slice(13,26), deck.slice(26,39), deck.slice(39,52)];
-        selectedIdx = null; roundPlayed = false;
-        document.getElementById("readyBtn").textContent = "READY";
-        document.getElementById("statusMsg").textContent = "২ মিনিটের মধ্যে কার্ড সাজিয়ে READY চাপুন";
-        const grid = document.getElementById("showdownGrid");
-        grid.classList.add("hidden"); grid.innerHTML = "";
-        ["bot1Cards","bot2Cards","bot3Cards"].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=""; });
-        renderHand(); startTimer();
+        sel = null; done = false;
+        $("btnReady").textContent = "READY";
+        $("showGrid").classList.add("hidden");
+        $("showGrid").innerHTML = "";
+        $("botsPreview").textContent = "Bot1: 13 | Bot2: 13 | Bot3: 13";
+        $("status").textContent = "কার্ড ট্যাপ করে সোয়াপ করুন, তারপর READY চাপুন";
+        renderHand();
+        startTimer();
       }
-      function renderHand(){
-        const dock = document.getElementById("handDock");
-        dock.innerHTML = hands[0].map((c,i)=>{
-          const red = c.s==="♥"||c.s==="♦" ? "red" : "";
-          const sel = selectedIdx===i ? "selected" : "";
-          return `<div class="card ${red} ${sel}" data-idx="${i}">
-            <div class="card-top">${c.l}<br>${c.s}</div>
-            <div class="card-center">${c.s}</div><div></div>
-          </div>`;
-        }).join("");
-        dock.querySelectorAll(".card").forEach((el, i)=>{
-          el.addEventListener("pointerdown", (e)=>onCardPointerDown(e, i));
-        });
-      }
-      function onCardPointerDown(e, idx){
-        if(roundPlayed) return;
-        const el = e.currentTarget;
-        try { el.setPointerCapture(e.pointerId); } catch(_){}
-        dragState = { idx, startX:e.clientX, moved:false, el };
-        el.classList.add("dragging");
-      }
-      window.addEventListener("pointermove", (e)=>{
-        if(!dragState) return;
-        const dx = e.clientX - dragState.startX;
-        if(Math.abs(dx) > 8) dragState.moved = true;
-        dragState.el.style.transform = `translate(${dx}px, -24px) scale(1.06)`;
-        const dock = document.getElementById("handDock");
-        const cards = [...dock.querySelectorAll(".card")];
-        const target = cards.find((c,i)=>{ if(i===dragState.idx) return false; const r=c.getBoundingClientRect(); return e.clientX>=r.left && e.clientX<=r.right; });
-        if(target){
-          const toIdx = Number(target.dataset.idx);
-          const [item] = hands[0].splice(dragState.idx, 1);
-          hands[0].splice(toIdx, 0, item);
-          dragState.idx = toIdx; dragState.startX = e.clientX;
-          renderHand();
-          const fresh = dock.querySelectorAll(".card")[toIdx];
-          if(fresh){ fresh.classList.add("dragging"); dragState.el = fresh; }
+
+      function renderHand() {
+        var h = $("hand");
+        h.innerHTML = "";
+        for (var i = 0; i < hands[0].length; i++) {
+          (function (idx) {
+            var c = hands[0][idx];
+            var d = document.createElement("div");
+            d.className = "c" + ((c.s === "♥" || c.s === "♦") ? " red" : "") + (sel === idx ? " sel" : "");
+            d.innerHTML = "<span>" + c.l + c.s + "</span><span style='text-align:center;font-size:24px;'>" + c.s + "</span><span></span>";
+            d.onclick = function () {
+              if (done) return;
+              if (sel === null) sel = idx;
+              else { var tmp = hands[0][sel]; hands[0][sel] = hands[0][idx]; hands[0][idx] = tmp; sel = null; }
+              renderHand();
+            };
+            h.appendChild(d);
+          })(i);
         }
-      });
-      window.addEventListener("pointerup", ()=>{
-        if(!dragState) return;
-        const wasMoved = dragState.moved, idx = dragState.idx;
-        dragState.el.classList.remove("dragging"); dragState.el.style.transform = ""; dragState = null;
-        if(!wasMoved){
-          if(selectedIdx===null) selectedIdx = idx;
-          else { [hands[0][selectedIdx], hands[0][idx]] = [hands[0][idx], hands[0][selectedIdx]]; selectedIdx = null; }
-          renderHand();
-        }
-      });
-      function sortHand(){ hands[0].sort((a,b)=> b.v - a.v || a.s.localeCompare(b.s)); selectedIdx = null; renderHand(); }
-      function eval3(cards){
-        const v = cards.map(c=>c.v).sort((a,b)=>a-b);
-        const suitEq = cards.every(c=>c.s===cards[0].s);
-        const isA23 = v[0]===2 && v[1]===3 && v[2]===14;
-        const isSeq = isA23 || (v[1]===v[0]+1 && v[2]===v[1]+1);
-        const high = isA23 ? 3.5 : v[2];
-        if(v[0]===v[2]) return { cat:6, tie:[v[0]] };
-        if(isSeq && suitEq) return { cat:5, tie:[high] };
-        if(isSeq) return { cat:4, tie:[high] };
-        if(suitEq) return { cat:3, tie:[v[2],v[1],v[0]] };
-        if(v[0]===v[1]||v[1]===v[2]) return { cat:2, tie:[v[1], v[0]===v[1]?v[2]:v[0]] };
-        return { cat:1, tie:[v[2],v[1],v[0]] };
       }
-      function cmp3(a,b){
-        if(a.cat!==b.cat) return a.cat-b.cat;
-        for(let i=0;i<Math.max(a.tie.length,b.tie.length);i++){ const d=(a.tie[i]||0)-(b.tie[i]||0); if(d) return d; }
-        
+
+      function score3(cards) {
+        var v = cards.map(function (x) { return x.v; }).sort(function (a, b) { return a - b; });
+        var sameSuit = cards[0].s === cards[1].s && cards[1].s === cards[2].s;
+        var a23 = (v[0] === 2 && v[1] === 3 && v[2] === 14);
+        var seq = a23 || (v[1] === v[0] + 1 && v[2] === v[1] + 1);
+        if (v[0] === v[2]) return 600 + v[0];
+        if (seq && sameSuit) return 500 + (a23 ? 3.5 : v[2]);
+        if (seq) return 400 + (a23 ? 3.5 : v[2]);
+        if (sameSuit) return 300 + v[2];
+        if (v[0] === v[1] || v[1] === v[2]) return 200 + v[1];
+        return 100 + v[2];
+      }
+
+      function showdown(timeout) {
+        if (done) return;
+        done = true;
+        clearInterval(iv);
+        var names = ["You", "Bot1", "Bot2", "Bot3"];
+        var pts = [0, 0, 0, 0];
+        var grid = [];
+
+        for (var g = 0; g < 3; g++) {
+          var best = 0, bestVal = -1;
+          for (var p = 0; p < 4; p++) {
+            var val = score3(hands[p].slice(g * 3, g * 3 + 3));
+            if (val > bestVal) { bestVal = val; best = p; }
+          }
+          pts[best] += 100;
+          grid.push("<div>G" + (g + 1) + ": <b>" + names[best] + "</b> (+100)</div>");
+        }
+        var best4 = 0, best4Val = -1;
+        for (var p = 0; p < 4; p++) {
+          var m = Math.max.apply(null, hands[p].slice(9).map(function (x) { return x.v; }));
+          if (m > best4Val) { best4Val = m; best4 = p; }
+        }
+        pts[best4] += 50;
+        grid.push("<div>G4: <b>" + names[best4] + "</b> (+50)</div>");
+
+        for (var i = 0; i < 4; i++) totals[i] += pts[i];
+
+        $("botsPreview").innerHTML =
+          "Bot1: " + hands[1].map(function (x) { return x.l + x.s; }).join(" ") + "<br>" +
+          "Bot2: " + hands[2].map(function (x) { return x.l + x.s; }).join(" ") + "<br>" +
+          "Bot3: " + hands[3].map(function (x) { return x.l + x.s; }).join(" ");
+
+        $("showGrid").innerHTML = grid.join("");
+        $("showGrid").classList.remove("hidden");
+        $("btnReady").textContent = "NEXT DEAL";
+        $("status").textContent = (timeout ? "সময় শেষ! " : "") + "মোট: You " + totals[0] + " | B1 " + totals[1] + " | B2 " + totals[2] + " | B3 " + totals[3];
+      }
+
+      $("btnGmail").addEventListener("click", function () {
+        var em = ($("emailInp").value || "").trim();
+        if (em.indexOf("@") === -1) { $("msg").textContent = "সঠিক জিমেইল লিখুন"; return; }
+        openGame(em);
+      });
+      $("btnGuest").addEventListener("click", function () { openGame("Guest"); });
+      $("btnSort").addEventListener("click", function () {
+        hands[0].sort(function (a, b) { return b.v - a.v; });
+        sel = null;
+        renderHand();
+      });
+      $("btnDeal").addEventListener("click", deal);
+      $("btnOut").addEventListener("click", function () {
+        clearInterval(iv);
+        $("gameBox").classList.add("hidden");
+        $("loginBox").classList.remove("hidden");
+      });
+      $("btnReady").addEventListener("click", function () {
+        if (done) deal(); else showdown(false);
+      });
+    })();
+  </script>
+</body>
+</html>
