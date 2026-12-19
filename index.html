@@ -3,458 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>হাজারী (Hazari) - অফলাইন ও অনলাইন লবি</title>
+  <title>হাজারী (Hazari) - আপডেটেড</title>
   <style>
     :root {
-      --bg: #0b1912;
-      --panel: #132a1f;
-      --panel-2: #193829;
-      --gold: #f5c542;
-      --gold-dark: #c9971c;
-      --text: #f3f7f4;
-      --muted: #9db8aa;
-      --green: #22c55e;
-      --red: #ef4444;
+      --bg: #0b1912; --panel: #132a1f; --panel-2: #193829;
+      --gold: #f5c542; --gold-dark: #c9971c; --text: #f3f7f4;
+      --muted: #9db8aa; --green: #22c55e; --red: #ef4444;
       --border: rgba(245, 197, 66, 0.25);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body {
-      background: radial-gradient(circle at top, #173828 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
-    }
-    .container { max-width: 900px; margin: 0 auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: radial-gradient(circle at top, #173828 0%, var(--bg) 65%); color: var(--text); min-height: 100vh; padding: 14px; }
+    .container { max-width: 920px; margin: 0 auto; }
     .hidden { display: none !important; }
-
-    /* Header */
-    header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; background: var(--panel); border: 1px solid var(--border);
-      padding: 12px 16px; border-radius: 14px; margin-bottom: 16px;
-    }
-    .brand { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .balance-pill {
-      background: #0d1f16; border: 1px solid var(--gold);
-      padding: 6px 12px; border-radius: 999px; font-weight: 600; color: var(--gold);
-      font-size: 0.9rem;
-    }
-
-    /* Buttons & Inputs */
-    button {
-      cursor: pointer; border: none; border-radius: 10px; padding: 10px 14px;
-      font-weight: 600; transition: 0.15s; font-size: 0.92rem;
-    }
-    button:active { transform: scale(0.98); }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); padding: 12px 14px; border-radius: 14px; margin-bottom: 14px; }
+    .brand { font-weight: 700; color: var(--gold); font-size: 1.15rem; }
+    .pill { background: #0d1f16; border: 1px solid var(--gold); color: var(--gold); padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+    button { cursor: pointer; border: none; border-radius: 10px; padding: 9px 13px; font-weight: 700; font-size: 0.9rem; }
     .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #111; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-green { background: var(--green); color: #06210f; }
+    .btn-green { background: var(--green); color: #05200e; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
-
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #0d1f16; color: var(--text);
-      font-size: 0.95rem; margin-top: 6px; margin-bottom: 12px;
-    }
-    label { font-size: 0.88rem; color: var(--muted); display: block; }
-
-    /* Cards / Panels */
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-    .card h2 { font-size: 1.15rem; color: var(--gold); margin-bottom: 12px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-
-    /* Login */
-    .login-box { max-width: 420px; margin: 60px auto; text-align: center; }
-    .login-box p { color: var(--muted); margin: 8px 0 18px; font-size: 0.92rem; }
-
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #0d1f16; color: var(--text); margin: 6px 0 12px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); }
     .tab-btn.active { background: var(--gold); color: #111; }
-
-    /* Address Box */
-    .addr-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #0d1f16; border: 1px dashed var(--gold); padding: 10px 12px;
-      border-radius: 10px; margin: 8px 0 14px; word-break: break-all; font-size: 0.85rem;
-    }
-
-    /* Playing Cards */
-    .group-row {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; margin-bottom: 10px;
-    }
-    .group-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.88rem; color: var(--gold); margin-bottom: 8px;
-    }
-    .hand { display: flex; flex-wrap: wrap; gap: 8px; }
-    .p-card {
-      width: 58px; height: 80px; border-radius: 8px; background: #fff; color: #111;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.05rem; cursor: pointer; user-select: none;
-      border: 2px solid transparent; box-shadow: 0 3px 8px rgba(0,0,0,0.35);
-    }
+    .group-row { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+    .group-head { display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--gold); margin-bottom: 8px; }
+    .hand { display: flex; flex-wrap: wrap; gap: 7px; }
+    .p-card { width: 54px; height: 76px; border-radius: 8px; background: #fff; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; border: 2px solid transparent; }
     .p-card.red { color: #d62828; }
-    .p-card.selected { border-color: var(--gold); transform: translateY(-6px); }
-
-    /* Table / List */
-    .req-item {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; background: #0d1f16; border: 1px solid var(--border);
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.88rem;
-    }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .badge-pending { background: #f59e0b; color: #111; }
-    .badge-approved { background: var(--green); color: #05200e; }
-    .badge-rejected { background: var(--red); color: #fff; }
+    .p-card.sel { border-color: var(--gold); transform: translateY(-5px); }
+    .item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: #0d1f16; border: 1px solid var(--border); padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 0.88rem; }
     .muted { color: var(--muted); font-size: 0.85rem; }
+    .addr-box { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0d1f16; border: 1px dashed var(--gold); padding: 10px; border-radius: 10px; word-break: break-all; margin: 8px 0 12px; font-size: 0.85rem; }
   </style>
 </head>
 <body>
-
 <div class="container">
-
-  <!-- 1. LOGIN SCREEN -->
-  <div id="loginScreen" class="card login-box">
-    <h1 style="color: var(--gold); font-size: 1.6rem;">♠️ হাজারী (Hazari)</h1>
-    <p>অফলাইন AI খেলা, অনলাইন লবি এবং ম্যানুয়াল USDT/BNB ডিপোজিট ডেমো।</p>
-    <label for="emailInput" style="text-align:left;">জিমেইল ঠিকানা</label>
-    <input id="emailInput" type="email" placeholder="example@gmail.com" />
-    <button class="btn-gold" style="width:100%; margin-bottom:10px;" onclick="login('gmail')">জিমেইল দিয়ে প্রবেশ করুন</button>
-    <button class="btn-outline" style="width:100%;" onclick="login('guest')">গেস্ট (অফলাইন) হিসেবে খেলুন</button>
-    <p class="muted" style="margin-top:12px;">নোট: আসল Google OAuth ও সবার ফোনে ব্যালেন্স সিঙ্ক করতে Firebase যুক্ত করতে হবে।</p>
+  <div id="loginBox" class="card" style="max-width:420px;margin:50px auto;text-align:center;">
+    <h1 style="color:var(--gold);">♠️ হাজারী (Hazari)</h1>
+    <p class="muted" style="margin:8px 0 14px;">৩ বটের সাথে অফলাইন রাউন্ড + ম্যানুয়াল USDT/BNB ডিপোজিট</p>
+    <input id="emailInp" type="email" placeholder="example@gmail.com" />
+    <button class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="login('gmail')">জিমেইল দিয়ে ঢুকুন</button>
+    <button class="btn-outline" style="width:100%;" onclick="login('guest')">গেস্ট হিসেবে খেলুন</button>
   </div>
 
-  <!-- 2. MAIN APP -->
-  <div id="appScreen" class="hidden">
+  <div id="mainApp" class="hidden">
     <header>
       <div class="brand">♠️ হাজারী ক্লাব</div>
-      <div class="header-actions">
-        <span id="userLabel" class="muted"></span>
-        <span class="balance-pill">ব্যালেন্স: <span id="balanceVal">0</span> USDT</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span id="userTxt" class="muted"></span>
+        <span class="pill">ব্যালেন্স: <span id="balTxt">0.00</span> USDT</span>
         <button class="btn-outline btn-sm" onclick="logout()">লগআউট</button>
       </div>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('lobby', this)">🎮 লবি</button>
-      <button class="tab-btn" onclick="showTab('game', this)">🃏 অফলাইন গেম</button>
-      <button class="tab-btn" onclick="showTab('deposit', this)">💰 USDT/BNB ডিপোজিট</button>
-      <button class="tab-btn" onclick="showTab('admin', this)">⚙️ অ্যাডমিন প্যানেল</button>
+      <button class="tab-btn active" onclick="openTab('game',this)">🃏 ৩-বট হাজারী</button>
+      <button class="tab-btn" onclick="openTab('deposit',this)">💰 ডিপোজিট</button>
+      <button class="tab-btn" onclick="openTab('admin',this)">🔐 অ্যাডমিন</button>
     </div>
 
-    <!-- LOBBY TAB -->
-    <section id="tab-lobby" class="card">
-      <h2>গেম লবি</h2>
-      <div class="grid-2">
-        <div class="card" style="margin:0; background:var(--panel-2);">
-          <h3>অফলাইন মোড (AI বট)</h3>
-          <p class="muted" style="margin:8px 0 12px;">ইন্টারনেট ছাড়াই ৩টি বটের সাথে ১৩ কার্ডের হাজারী খেলুন (১২৩ রান সহ)।</p>
-          <button class="btn-gold" onclick="startGameAndSwitch()">অফলাইন খেলা শুরু করুন</button>
-        </div>
-        <div class="card" style="margin:0; background:var(--panel-2);">
-          <h3>অনলাইন রুম (ডেমো UI)</h3>
-          <p class="muted" style="margin:8px 0 12px;">রিয়েল-টাইম অনলাইন টেবিলের জন্য Firebase Realtime Database / Firestore কানেক্ট করুন।</p>
-          <input id="roomCode" type="text" placeholder="রুম কোড লিখুন (যেমন: 4521)" />
-          <button class="btn-outline" onclick="alert('অনলাইন সিঙ্ক চালু করতে ব্যাকএন্ড (Firebase) যুক্ত করতে হবে। আপাতত অফলাইন মোড খেলতে পারেন।')">রুমে জয়েন করুন</button>
+    <section id="tab-game" class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="color:var(--gold);font-size:1.1rem;">রাউন্ড বোর্ড (৩-৩-৩-৪)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-outline btn-sm" onclick="autoArrangePlayer()">অটো সাজান</button>
+          <button class="btn-outline btn-sm" onclick="dealRound()">নতুন ডিল</button>
+          <button class="btn-gold btn-sm" onclick="playRound()">রাউন্ড খেলুন</button>
         </div>
       </div>
+      <p class="muted" style="margin-bottom:10px;">দুটি কার্ডে ক্লিক করে জায়গা বদলান। <strong>Troy &gt; Color Run (A-2-3 দ্বিতীয়) &gt; Run (A-2-3 দ্বিতীয়) &gt; Color &gt; Pair &gt; High</strong></p>
+      <div id="playerGroups"></div>
+      <div id="roundSummary"></div>
     </section>
 
-    <!-- GAME TAB -->
-    <section id="tab-game" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <h2>অফলাইন হাজারী (১৩ কার্ড সাজান)</h2>
-        <div>
-          <button class="btn-outline btn-sm" onclick="dealNewHand()">নতুন কার্ড দিন</button>
-          <button class="btn-gold btn-sm" onclick="scoreRound()">পয়েন্ট হিসাব করুন</button>
-        </div>
-      </div>
-      <p class="muted" style="margin-bottom:12px;">যে কোনো দুটি কার্ডে ক্লিক করলে তাদের জায়গা বদল (Swap) হবে। নিয়ম: <strong>Troy &gt; Color Run &gt; Run (A-2-3 দ্বিতীয় সর্বোচ্চ) &gt; Color &gt; Pair &gt; Individual</strong>।</p>
-      <div id="groupsArea"></div>
-      <div id="roundResult" class="req-item hidden" style="margin-top:12px; border-color:var(--gold);"></div>
-    </section>
-
-    <!-- DEPOSIT TAB -->
     <section id="tab-deposit" class="card hidden">
-      <h2>ম্যানুয়াল USDT / BNB ডিপোজিট রিকোয়েস্ট</h2>
-      <p class="muted" style="margin-bottom:12px;">নিচের অ্যাড্রেসে পাঠিয়ে TxID সাবমিট করুন। অ্যাডমিন ম্যানুয়ালি যাচাই করে ব্যালেন্স অ্যাড করবেন।</p>
-
-      <label for="netSelect">নেটওয়ার্ক / কয়েন নির্বাচন করুন</label>
-      <select id="netSelect" onchange="updateDepositAddress()">
-        <option value="USDT_BEP20">USDT (BEP20 - BSC)</option>
-        <option value="USDT_TRC20">USDT (TRC20 - Tron)</option>
-        <option value="BNB_BEP20">BNB (BEP20 - BSC)</option>
+      <h2 style="color:var(--gold);font-size:1.1rem;margin-bottom:8px;">ম্যানুয়াল USDT / BNB ডিপোজিট</h2>
+      <select id="netSel" onchange="renderAddr()">
+        <option value="USDT_BEP20">USDT (BEP20)</option>
+        <option value="USDT_TRC20">USDT (TRC20)</option>
+        <option value="BNB_BEP20">BNB (BEP20)</option>
       </select>
-
-      <div class="addr-box">
-        <span id="depositAddr">0xYOUR_BEP20_WALLET_ADDRESS_HERE</span>
-        <button class="btn-gold btn-sm" onclick="copyAddress()">কপি</button>
-      </div>
-
-      <label for="amountInput">পরিমাণ (USDT সমমূল্য)</label>
-      <input id="amountInput" type="number" min="1" step="0.01" placeholder="যেমন: 10" />
-
-      <label for="txidInput">Transaction ID (TxID / Hash)</label>
-      <input id="txidInput" type="text" placeholder="পেমেন্টের TxID পেস্ট করুন" />
-
-      <button class="btn-gold" onclick="submitDeposit()">ডিপোজিট রিকোয়েস্ট পাঠান</button>
-
-      <h3 style="margin:20px 0 10px; font-size:1rem; color:var(--gold);">আপনার রিকোয়েস্ট তালিকা</h3>
-      <div id="userRequests"></div>
+      <div class="addr-box"><span id="addrTxt"></span><button class="btn-gold btn-sm" onclick="copyAddr()">কপি</button></div>
+      <input id="amtInp" type="number" min="1" step="0.01" placeholder="পরিমাণ (USDT)" />
+      <input id="txInp" type="text" placeholder="TxID / Hash" />
+      <button class="btn-gold" onclick="sendReq()">রিকোয়েস্ট পাঠান</button>
+      <div id="myReqs" style="margin-top:14px;"></div>
     </section>
 
-    <!-- ADMIN TAB -->
     <section id="tab-admin" class="card hidden">
-      <h2>অ্যাডমিন প্যানেল (ম্যানুয়াল অ্যাপ্রুভাল)</h2>
-      <p class="muted" style="margin-bottom:12px;">TxID যাচাই করে Approve করলে ইউজারের ব্যালেন্স সাথে সাথে যোগ হয়ে যাবে (এই ডেমোতে ব্রাউজার স্টোরেজে সেভ থাকে)।</p>
-      <div id="adminRequests"></div>
+      <h2 style="color:var(--gold);font-size:1.1rem;margin-bottom:8px;">অ্যাডমিন প্যানেল</h2>
+      <div id="adminLock">
+        <p class="muted">ডিফল্ট পিন <code>1234</code> — কোডে গিয়ে নিজের পিন বদলে নিন।</p>
+        <input id="pinInp" type="password" placeholder="অ্যাডমিন পিন দিন" />
+        <button class="btn-gold" onclick="unlockAdmin()">আনলক করুন</button>
+      </div>
+      <div id="adminPanel" class="hidden"></div>
     </section>
   </div>
 </div>
 
 <script>
-  // নিজের আসল ওয়ালেট অ্যাড্রেস এখানে বসান
-  const WALLET_ADDRESSES = {
-    USDT_BEP20: "0xYOUR_BEP20_WALLET_ADDRESS_HERE",
-    USDT_TRC20: "TYOUR_TRC20_WALLET_ADDRESS_HERE",
-    BNB_BEP20:  "0xYOUR_BNB_BEP20_WALLET_ADDRESS_HERE"
-  };
+const ADMIN_PIN = "1234";
+const WALLETS = {
+  USDT_BEP20: "0xYOUR_BEP20_ADDRESS",
+  USDT_TRC20: "TYOUR_TRC20_ADDRESS",
+  BNB_BEP20:  "0xYOUR_BNB_ADDRESS"
+};
+const SUITS = ["♠","♥","♦","♣"];
+const RANKS = [["2",2],["3",3],["4",4],["5",5],["6",6],["7",7],["8",8],["9",9],["10",10],["J",11],["Q",12],["K",13],["A",14]];
 
-  let state = JSON.parse(localStorage.getItem("hazari_demo_state") || "null") || {
-    user: null,
-    balance: 0,
-    requests: []
-  };
+let db = JSON.parse(localStorage.getItem("hazari_v2") || "null") || { user:null, balance:0, reqs:[], totals:[0,0,0,0] };
+let players = [[],[],[],[]]; // 0: You, 1-3: Bots
+let sel = null, adminOk = false;
 
-  let groups = [[], [], [], []]; // 3, 3, 3, 4
-  let selectedCard = null;
+function save(){ localStorage.setItem("hazari_v2", JSON.stringify(db)); renderTop(); renderReqs(); }
+function login(type){
+  const e = document.getElementById("emailInp").value.trim();
+  if(type==="gmail" && !e.includes("@")) return alert("সঠিক জিমেইল লিখুন।");
+  db.user = type==="gmail" ? e : "Guest";
+  save(); showApp();
+}
+function logout(){ db.user=null; adminOk=false; save(); document.getElementById("mainApp").classList.add("hidden"); document.getElementById("loginBox").classList.remove("hidden"); }
+function showApp(){ document.getElementById("loginBox").classList.add("hidden"); document.getElementById("mainApp").classList.remove("hidden"); renderAddr(); renderTop(); renderReqs(); if(!players[0].length) dealRound(); }
+function renderTop(){ document.getElementById("userTxt").textContent = db.user||""; document.getElementById("balTxt").textContent = Number(db.balance).toFixed(2); }
+function openTab(name,btn){ ["game","deposit","admin"].forEach(t=>document.getElementById("tab-"+t).classList.add("hidden")); document.getElementById("tab-"+name).classList.remove("hidden"); document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
 
-  function saveState() {
-    localStorage.setItem("hazari_demo_state", JSON.stringify(state));
-    renderHeader();
-    renderRequests();
+function deck52(){
+  const d=[]; for(const s of SUITS) for(const [l,v] of RANKS) d.push({s,l,v});
+  for(let i=d.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [d[i],d[j]]=[d[j],d[i]]; }
+  return d;
+}
+function split13(cards){ return [cards.slice(0,3), cards.slice(3,6), cards.slice(6,9), cards.slice(9,13)]; }
+
+function eval3(cards){
+  const vals = cards.map(c=>c.v).sort((a,b)=>a-b);
+  const suitEq = cards.every(c=>c.s===cards[0].s);
+  const isA23 = vals[0]===2 && vals[1]===3 && vals[2]===14;
+  const isSeq = isA23 || (vals[1]===vals[0]+1 && vals[2]===vals[1]+1);
+  const high = isA23 ? 3.5 : vals[2]; // A-2-3 is 2nd highest run after K-Q-A
+  if(vals[0]===vals[2]) return { cat:6, tie:[vals[0]], label:`Troy (${cards[0].l})` };
+  if(isSeq && suitEq) return { cat:5, tie:[high], label:`Color Run (${isA23?"A-2-3":cards.sort((a,b)=>a.v-b.v)[2].l})` };
+  if(isSeq) return { cat:4, tie:[high], label:`Run (${isA23?"A-2-3":vals[2]})` };
+  if(suitEq) return { cat:3, tie:[vals[2],vals[1],vals[0]], label:`Color (${vals[2]})` };
+  if(vals[0]===vals[1] || vals[1]===vals[2]){
+    const p = vals[1]; const k = vals[0]===vals[1]?vals[2]:vals[0];
+    return { cat:2, tie:[p,k], label:`Pair (${p})` };
   }
+  return { cat:1, tie:[vals[2],vals[1],vals[0]], label:`High (${vals[2]})` };
+}
+function cmp3(a,b){
+  if(a.cat!==b.cat) return a.cat-b.cat;
+  for(let i=0;i<Math.max(a.tie.length,b.tie.length);i++){
+    const x=a.tie[i]||0, y=b.tie[i]||0; if(x!==y) return x-y;
+  }
+  return 0;
+}
+function autoArrange(cards){
+  const sorted=[...cards].sort((a,b)=>b.v-a.v);
+  return [sorted.slice(0,3), sorted.slice(3,6), sorted.slice(6,9), sorted.slice(9,13)];
+}
 
-  function login(type) {
-    const email = document.getElementById("emailInput").value.trim();
-    if (type === "gmail") {
-      if (!email || !email.includes("@")) return alert("সঠিক জিমেইল ঠিকানা লিখুন।");
-      state.user = email;
-    } else {
-      state.user = "Guest (Offline)";
+function dealRound(){
+  const d = deck52();
+  players = [split13(d.slice(0,13)), autoArrange(d.slice(13,26)), autoArrange(d.slice(26,39)), autoArrange(d.slice(39,52))];
+  sel = null;
+  document.getElementById("roundSummary").innerHTML = "";
+  renderPlayer();
+}
+function autoArrangePlayer(){
+  const flat = players[0].flat();
+  players[0] = autoArrange(flat);
+  sel = null;
+  renderPlayer();
+}
+function swapCard(g,c){
+  if(!sel){ sel={g,c}; }
+  else { const tmp=players[0][sel.g][sel.c]; players[0][sel.g][sel.c]=players[0][g][c]; players[0][g][c]=tmp; sel=null; }
+  renderPlayer();
+}
+function renderPlayer(){
+  document.getElementById("playerGroups").innerHTML = players[0].map((grp,g)=>{
+    const ev = eval3(grp.slice(0,3));
+    return `<div class="group-row"><div class="group-head"><span>গ্রুপ ${g+1} (${grp.length} কার্ড)</span><span>${g<3?ev.label:"৪র্থ কার্ড গ্রুপ"}</span></div><div class="hand">`+
+      grp.map((c,i)=>`<div class="p-card ${c.s==="♥"||c.s==="♦"?"red":""} ${sel&&sel.g===g&&sel.c===i?"sel":""}" onclick="swapCard(${g},${i})">${c.l}<span>${c.s}</span></div>`).join("")+
+    `</div></div>`;
+  }).join("");
+}
+function playRound(){
+  const names = ["আপনি","বট ১","বট ২","বট ৩"];
+  const pts = [0,0,0,0];
+  let log = "";
+  for(let g=0;g<3;g++){
+    let best=0;
+    for(let p=1;p<4;p++){
+      if(cmp3(eval3(players[p][g]), eval3(players[best][g]))>0) best=p;
     }
-    saveState();
-    initApp();
+    pts[best] += 100;
+    log += `<div class="item"><span>গ্রুপ ${g+1} বিজয়ী: <strong>${names[best]}</strong> (${eval3(players[best][g]).label})</span><span>+100</span></div>`;
   }
-
-  function logout() {
-    state.user = null;
-    saveState();
-    document.getElementById("appScreen").classList.add("hidden");
-    document.getElementById("loginScreen").classList.remove("hidden");
+  // 4th group highest card
+  let best4=0;
+  for(let p=1;p<4;p++){
+    const mP=Math.max(...players[p][3].map(c=>c.v)), mB=Math.max(...players[best4][3].map(c=>c.v));
+    if(mP>mB) best4=p;
   }
+  pts[best4] += 50;
+  log += `<div class="item"><span>৪র্থ গ্রুপ বিজয়ী: <strong>${names[best4]}</strong></span><span>+50</span></div>`;
+  for(let p=0;p<4;p++) db.totals[p]+=pts[p];
+  save();
+  document.getElementById("roundSummary").innerHTML = `<div style="margin-top:10px;">${log}<div class="item"><strong>মোট স্কোর:</strong><span>${names.map((n,i)=>`${n}: ${db.totals[i]}`).join(" | ")}</span></div></div>`;
+}
 
-  function initApp() {
-    document.getElementById("loginScreen").classList.add("hidden");
-    document.getElementById("appScreen").classList.remove("hidden");
-    renderHeader();
-    renderRequests();
-    updateDepositAddress();
-    if (groups[0].length === 0) dealNewHand();
+function renderAddr(){ document.getElementById("addrTxt").textContent = WALLETS[document.getElementById("netSel").value]; }
+function copyAddr(){ navigator.clipboard.writeText(document.getElementById("addrTxt").textContent).then(()=>alert("কপি হয়েছে!")); }
+function sendReq(){
+  const amt=parseFloat(document.getElementById("amtInp").value), tx=document.getElementById("txInp").value.trim();
+  if(!amt||amt<=0||tx.length<6) return alert("সঠিক পরিমাণ ও TxID দিন।");
+  db.reqs.unshift({id:Date.now(),user:db.user,net:document.getElementById("netSel").value,amt,tx,status:"pending"});
+  document.getElementById("amtInp").value=""; document.getElementById("txInp").value="";
+  save(); alert("রিকোয়েস্ট জমা হয়েছে।");
+}
+function unlockAdmin(){ if(document.getElementById("pinInp").value===ADMIN_PIN){ adminOk=true; document.getElementById("adminLock").classList.add("hidden"); document.getElementById("adminPanel").classList.remove("hidden"); renderReqs(); } else alert("ভুল পিন!"); }
+function decide(id,st){ const r=db.reqs.find(x=>x.id===id); if(!r||r.status!=="pending") return; r.status=st; if(st==="approved") db.balance+=r.amt; save(); }
+function renderReqs(){
+  const mine = db.reqs.filter(r=>r.user===db.user);
+  document.getElementById("myReqs").innerHTML = mine.length ? mine.map(r=>`<div class="item"><div><strong>${r.amt} USDT</strong> (${r.net})<br><span class="muted">${r.tx}</span></div><strong>${r.status.toUpperCase()}</strong></div>`).join("") : `<p class="muted">কোনো রিকোয়েস্ট নেই।</p>`;
+  if(adminOk){
+    document.getElementById("adminPanel").innerHTML = db.reqs.length ? db.reqs.map(r=>`<div class="item"><div><strong>${r.user}</strong> — ${r.amt} USDT (${r.net})<br><span class="muted">${r.tx}</span></div>${r.status==="pending"?`<div style="display:flex;gap:6px;"><button class="btn-green btn-sm" onclick="decide(${r.id},'approved')">Approve</button><button class="btn-red btn-sm" onclick="decide(${r.id},'rejected')">Reject</button></div>`:`<strong>${r.status.toUpperCase()}</strong>`}</div>`).join("") : `<p class="muted">কোনো পেন্ডিং রিকোয়েস্ট নেই।</p>`;
   }
-
-  function renderHeader() {
-    document.getElementById("userLabel").textContent = state.user || "";
-    document.getElementById("balanceVal").textContent = Number(state.balance).toFixed(2);
-  }
-
-  function showTab(name, btn) {
-    ["lobby", "game", "deposit", "admin"].forEach(t => {
-      document.getElementById("tab-" + t).classList.add("hidden");
-    });
-    document.getElementById("tab-" + name).classList.remove("hidden");
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-  }
-
-  function startGameAndSwitch() {
-    const gameBtn = document.querySelectorAll(".tab-btn")[1];
-    showTab("game", gameBtn);
-    dealNewHand();
-  }
-
-  // Deposit & Admin
-  function updateDepositAddress() {
-    const net = document.getElementById("netSelect").value;
-    document.getElementById("depositAddr").textContent = WALLET_ADDRESSES[net];
-  }
-
-  function copyAddress() {
-    const text = document.getElementById("depositAddr").textContent;
-    navigator.clipboard.writeText(text).then(() => alert("অ্যাড্রেস কপি হয়েছে!"));
-  }
-
-  function submitDeposit() {
-    const network = document.getElementById("netSelect").value;
-    const amount = parseFloat(document.getElementById("amountInput").value);
-    const txid = document.getElementById("txidInput").value.trim();
-
-    if (!amount || amount <= 0) return alert("সঠিক পরিমাণ লিখুন।");
-    if (txid.length < 6) return alert("সঠিক TxID / Hash লিখুন।");
-
-    state.requests.unshift({
-      id: Date.now(),
-      user: state.user,
-      network,
-      amount,
-      txid,
-      status: "pending"
-    });
-    document.getElementById("amountInput").value = "";
-    document.getElementById("txidInput").value = "";
-    saveState();
-    alert("ডিপোজিট রিকোয়েস্ট সাবমিট হয়েছে! অ্যাডমিন অ্যাপ্রুভ করলে ব্যালেন্স যুক্ত হবে।");
-  }
-
-  function handleRequest(id, action) {
-    const req = state.requests.find(r => r.id === id);
-    if (!req || req.status !== "pending") return;
-    req.status = action;
-    if (action === "approved") state.balance += req.amount;
-    saveState();
-  }
-
-  function renderRequests() {
-    const uDiv = document.getElementById("userRequests");
-    const aDiv = document.getElementById("adminRequests");
-
-    if (state.requests.length === 0) {
-      uDiv.innerHTML = `<p class="muted">কোনো ডিপোজিট রিকোয়েস্ট নেই।</p>`;
-      aDiv.innerHTML = `<p class="muted">কোনো পেন্ডিং রিকোয়েস্ট নেই।</p>`;
-      return;
-    }
-
-    uDiv.innerHTML = state.requests.map(r => `
-      <div class="req-item">
-        <div><strong>${r.amount} USDT</strong> (${r.network})<br><span class="muted">TxID: ${r.txid}</span></div>
-        <span class="badge badge-${r.status}">${r.status.toUpperCase()}</span>
-      </div>
-    `).join("");
-
-    aDiv.innerHTML = state.requests.map(r => `
-      <div class="req-item">
-        <div><strong>${r.user}</strong> — ${r.amount} USDT (${r.network})<br><span class="muted">TxID: ${r.txid}</span></div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          ${r.status === "pending" ? `
-            <button class="btn-green btn-sm" onclick="handleRequest(${r.id}, 'approved')">Approve</button>
-            <button class="btn-red btn-sm" onclick="handleRequest(${r.id}, 'rejected')">Reject</button>
-          ` : `<span class="badge badge-${r.status}">${r.status.toUpperCase()}</span>`}
-        </div>
-      </div>
-    `).join("");
-  }
-
-  // Hazari Game Logic
-  const SUITS = ["♠", "♥", "♦", "♣"];
-  const RANKS = [
-    { label: "2", val: 2 }, { label: "3", val: 3 }, { label: "4", val: 4 },
-    { label: "5", val: 5 }, { label: "6", val: 6 }, { label: "7", val: 7 },
-    { label: "8", val: 8 }, { label: "9", val: 9 }, { label: "10", val: 10 },
-    { label: "J", val: 11 }, { label: "Q", val: 12 }, { label: "K", val: 13 },
-    { label: "A", val: 14 }
-  ];
-
-  function createDeck() {
-    const deck = [];
-    for (const s of SUITS) for (const r of RANKS) deck.push({ s, ...r });
-    for (let i = deck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [deck[i], deck[j]] = [deck[j], deck[i]];
-    }
-    return deck;
-  }
-
-  function evaluateGroup(cards) {
-    const vals = cards.map(c => c.val).sort((a, b) => a - b);
-    const sameSuit = cards.every(c => c.s === cards[0].s);
-    const is123 = vals.length === 3 && vals[0] === 2 && vals[1] === 3 && vals[2] === 14;
-    const isNormalRun = vals.length === 3 && vals[1] === vals[0] + 1 && vals[2] === vals[1] + 1;
-    const isRun = is123 || isNormalRun;
-
-    if (cards.length === 3) {
-      if (vals[0] === vals[2]) return { name: "Troy (ট্রয়)", score: 600 + vals[0] };
-      if (isRun && sameSuit) return { name: is123 ? "Color Run (A-2-3)" : "Color Run", score: 500 + (is123 ? 13.5 : vals[2]) };
-      if (isRun) return { name: is123 ? "Run (A-2-3)" : "Run", score: 400 + (is123 ? 13.5 : vals[2]) };
-      if (sameSuit) return { name: "Color (কালার)", score: 300 + vals[2] };
-      if (vals[0] === vals[1] || vals[1] === vals[2]) return { name: "Pair (পেয়ার)", score: 200 + vals[1] };
-      return { name: "Individual", score: 100 + vals[2] };
-    }
-    return { name: "4-Card Group", score: vals.reduce((a, b) => a + b, 0) };
-  }
-
-  function dealNewHand() {
-    const deck = createDeck().slice(0, 13);
-    groups = [deck.slice(0, 3), deck.slice(3, 6), deck.slice(6, 9), deck.slice(9, 13)];
-    selectedCard = null;
-    document.getElementById("roundResult").classList.add("hidden");
-    renderHand();
-  }
-
-  function selectCard(gIdx, cIdx) {
-    if (!selectedCard) {
-      selectedCard = { gIdx, cIdx };
-    } else {
-      const tmp = groups[selectedCard.gIdx][selectedCard.cIdx];
-      groups[selectedCard.gIdx][selectedCard.cIdx] = groups[gIdx][cIdx];
-      groups[gIdx][cIdx] = tmp;
-      selectedCard = null;
-    }
-    renderHand();
-  }
-
-  function renderHand() {
-    const area = document.getElementById("groupsArea");
-    area.innerHTML = groups.map((grp, gIdx) => {
-      const info = evaluateGroup(grp);
-      const cardsHtml = grp.map((c, cIdx) => {
-        const isRed = c.s === "♥" || c.s === "♦";
-        const isSel = selectedCard && selectedCard.gIdx === gIdx && selectedCard.cIdx === cIdx;
-        return `<div class="p-card ${isRed ? "red" : ""} ${isSel ? "selected" : ""}" onclick="selectCard(${gIdx}, ${cIdx})">${c.label}<span>${c.s}</span></div>`;
-      }).join("");
-      return `
-        <div class="group-row">
-          <div class="group-head">
-            <span>গ্রুপ ${gIdx + 1} (${grp.length} কার্ড)</span>
-            <span>${info.name}</span>
-          </div>
-          <div class="hand">${cardsHtml}</div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function scoreRound() {
-    let total = 0;
-    const summary = groups.slice(0, 3).map((g, i) => {
-      const ev = evaluateGroup(g);
-      total += ev.score;
-      return `G${i + 1}: ${ev.name}`;
-    }).join(" | ");
-    const res = document.getElementById("roundResult");
-    res.classList.remove("hidden");
-    res.innerHTML = `<div><strong>রাউন্ড ফলাফল:</strong> ${summary}</div><div style="color:var(--gold); font-weight:700;">মোট শক্তি: ${total.toFixed(1)}</div>`;
-  }
-
-  // Auto-init if logged in
-  if (state.user) initApp();
+}
+if(db.user) showApp();
 </script>
 </body>
 </html>
