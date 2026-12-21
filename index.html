@@ -1,358 +1,352 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HAZARI - Bots & Drag Table</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #0d1b24; color: #fff; }
-    .hidden { display: none !important; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>হাজারী (Hazari) - ১০০০ প্রো</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for crisp Bengali typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #041d14;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
 
-    /* Login */
-    #loginBox {
-      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, #1d4e3d, #09140e); padding: 16px; z-index: 999;
-    }
-    .login-card {
-      width: min(390px, 100%); background: #132a1f; border: 1px solid #f5c542;
-      border-radius: 16px; padding: 22px; text-align: center; box-shadow: 0 14px 35px rgba(0,0,0,0.55);
-    }
-    .login-card h1 { color: #f5c542; margin-bottom: 6px; }
-    .login-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
-    .login-card input {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #4d6b5b;
-      background: #09140e; color: #fff; font-size: 15px; user-select: text;
-    }
-    .btn { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 8px; }
-    .btn-gold { background: #f5c542; color: #111; }
-    .btn-ghost { background: #1d382b; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
-    #loginMsg { color: #fde047; font-size: 12px; min-height: 18px; margin-top: 6px; }
+        /* Emerald Velvet Casino Table Background */
+        .felt-table {
+            background: radial-gradient(circle at center, #1b2832 0%, #0f171e 70%, #090e13 100%);
+        }
 
-    /* Table Scene */
-    #gameBox {
-      position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
-      background: radial-gradient(circle at 50% 45%, #1d3a4a 0%, #0b161d 85%); padding: 8px 12px 6px;
-    }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 30; }
-    .row-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .pill { background: rgba(9,17,22,0.88); border: 1px solid #f5c542; color: #f5c542; padding: 5px 11px; border-radius: 999px; font-weight: 800; font-size: 12px; }
-    .small-btn { background: #234155; color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 6px 11px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+        /* Oval Casino Table (Play Store Hazari Style) */
+        .oval-table {
+            background: radial-gradient(circle at 50% 42%, #0c6e62 0%, #074740 58%, #042925 100%);
+            border: 8px solid #161c20;
+            box-shadow:
+                inset 0 0 40px rgba(0, 0, 0, 0.65),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+                0 12px 32px rgba(0, 0, 0, 0.75);
+            border-radius: 999px;
+            position: relative;
+        }
+        .oval-table-inner-line {
+            position: absolute;
+            inset: 14px 24px;
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            pointer-events: none;
+        }
 
-    .oval-wrap { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
-    .oval-table {
-      position: relative; width: min(82vw, 740px); height: min(46vh, 255px); border-radius: 999px;
-      background: radial-gradient(circle at 50% 35%, #2bb673 0%, #0e7a5d 58%, #073837 100%);
-      border: 8px solid #081014; box-shadow: inset 0 0 32px rgba(0,0,0,0.55), 0 12px 30px rgba(0,0,0,0.6);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px;
-    }
-    .ready-btn {
-      background: linear-gradient(180deg, #b6d433, #769c14); color: #fff; font-weight: 900; font-size: 15px;
-      padding: 8px 24px; border-radius: 11px; border: 2px solid #d9f06a; cursor: pointer;
-      box-shadow: 0 4px 0 #486308;
-    }
-    .show-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 8px; width: 88%; max-width: 500px; font-size: 11px; margin-top: 4px; }
-    .show-cell { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.16); border-radius: 6px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        /* Glossy Olive-Gold READY button */
+        .btn-ready-pill {
+            background: linear-gradient(180deg, #c9c846 0%, #9b9b24 52%, #7d7d18 100%);
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+            border: 2px solid #e6e57b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.5);
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+        .btn-ready-pill:hover { filter: brightness(1.08); }
+        .btn-ready-pill:active { transform: scale(0.95); }
 
-    /* Bots */
-    .bot { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 25; }
-    .bot-top { top: -12px; left: 50%; transform: translateX(-50%); }
-    .bot-left { left: 2%; top: 45%; transform: translateY(-50%); }
-    .bot-right { right: 2%; top: 45%; transform: translateY(-50%); }
-    .avatar {
-      width: 48px; height: 48px; border-radius: 50%; background: #f2d5b3; border: 3px solid #dce8ef;
-      display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 5px 12px rgba(0,0,0,0.45);
-    }
-    .bot-name { font-size: 12px; font-weight: 800; color: #e2eef5; text-shadow: 0 2px 4px #000; }
-    .bot-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 130px; }
-    .mini { background: #fff; color: #111; font-size: 9px; font-weight: 800; padding: 1px 3px; border-radius: 3px; }
-    .mini.red { color: #dc2626; }
+        /* Round icon buttons on top bar */
+        .hud-circle-btn {
+            background: rgba(65, 82, 102, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            transition: background 0.15s ease, transform 0.12s ease;
+        }
+        .hud-circle-btn:hover { background: rgba(88, 110, 136, 0.9); }
+        .hud-circle-btn:active { transform: scale(0.94); }
 
-    /* Group Tags + Hand */
-    .hand-zone { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 30; }
-    .group-tags { display: flex; gap: 8px; font-size: 10px; color: #fde68a; font-weight: 700; }
-    .group-tags span { background: rgba(0,0,0,0.45); padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(245,197,66,0.35); }
-    .hand-dock {
-      position: relative; width: 100%; height: 112px; display: flex; justify-content: center; align-items: flex-end;
-      touch-action: none;
-    }
-    .card {
-      position: relative; width: 66px; height: 104px; border-radius: 8px; background: #fcfcfd; color: #111;
-      border: 1px solid #cbd5e1; margin-left: -22px; box-shadow: -3px 4px 10px rgba(0,0,0,0.45);
-      display: flex; flex-direction: column; justify-content: space-between; padding: 5px;
-      cursor: grab; touch-action: none; transition: transform 0.12s ease;
-    }
-    .card:first-child { margin-left: 0; }
-    .card.red { color: #dc2626; }
-    .card.sel { transform: translateY(-18px); border-color: #f5c542; box-shadow: 0 8px 18px rgba(245,197,66,0.5); }
-    .card.dragging { z-index: 90; transform: translateY(-28px) scale(1.08); cursor: grabbing; }
-    .card.gap-left { margin-left: 10px; }
-    .c-top { font-size: 13px; font-weight: 900; line-height: 1.05; }
-    .c-mid { font-size: 25px; text-align: center; line-height: 1; }
-  </style>
+        /* Gold Metallic Gradient Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #fbe07c 0%, #d4a017 48%, #a67408 100%);
+            color: #1f1400;
+            box-shadow: 0 4px 14px rgba(212, 160, 23, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(212, 160, 23, 0.55);
+            transform: translateY(-1px);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Compact Realistic Playing Card */
+        .playing-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+            position: relative;
+            cursor: grab;
+            touch-action: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            flex-shrink: 0;
+        }
+        .playing-card:active {
+            cursor: grabbing;
+        }
+        .playing-card.dragging {
+            opacity: 0.92;
+            transform: scale(1.12) rotate(-2deg);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65), 0 0 0 2px #f5d061;
+            z-index: 1000 !important;
+        }
+        /* Compact Card Dimensions so 13 fit cleanly in ONE single row without overflow */
+        .hand-card-size {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 66px;
+            height: clamp(68px, 16.5vw, 102px);
+        }
+        .hand-card-size.selected-swap {
+            transform: translateY(-10px) scale(1.06);
+            box-shadow: 0 0 0 2.5px #f5d061, 0 8px 18px rgba(245, 208, 97, 0.45);
+            z-index: 40;
+        }
+        .show-card-size {
+            width: clamp(32px, 8vw, 48px);
+            height: clamp(48px, 11.5vw, 70px);
+        }
+
+        /* Card Group Dividers inside the single row */
+        .group-divider {
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(245, 208, 97, 0.85), transparent);
+            margin: 0 clamp(2px, 0.6vw, 6px);
+            flex-shrink: 0;
+            align-self: stretch;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 208, 97, 0.8); }
+            50% { box-shadow: 0 0 0 8px rgba(245, 208, 97, 0); }
+        }
+        .winner-glow {
+            animation: pulseGold 1.2s infinite;
+            border-color: #f5d061 !important;
+        }
+
+        @keyframes timerBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .timer-urgent {
+            color: #f87171 !important;
+            border-color: #ef4444 !important;
+            animation: timerBlink 0.8s infinite;
+        }
+
+        /* Showdown cards fly toward winner */
+        .showdown-hand-anim {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+        }
+        .fly-to-winner {
+            opacity: 0 !important;
+            transform: scale(0.35) !important;
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
-<body>
-  <div id="loginBox">
-    <div class="login-card">
-      <h1>♠️ HAZARI</h1>
-      <p>জিমেইল দিয়ে লগইন করুন অথবা গেস্ট হিসেবে শুরু করুন</p>
-      <input id="emailInp" type="email" placeholder="name@gmail.com" />
-      <button id="btnGmail" type="button" class="btn btn-gold">জিমেইল দিয়ে ঢুকুন</button>
-      <button id="btnGuest" type="button" class="btn btn-ghost">গেস্ট হিসেবে খেলুন</button>
-      <div id="loginMsg"></div>
-    </div>
-  </div>
+<body class="min-h-screen felt-table flex flex-col">
 
-  <div id="gameBox" class="hidden">
-    <div class="top-bar">
-      <div class="row-btns">
-        <div class="pill" id="who">Guest</div>
-        <div class="pill" id="timer">02:00</div>
-        <div class="pill" id="scorePill">You:0 | B1:0 | B2:0 | B3:0</div>
-      </div>
-      <div class="row-btns">
-        <button id="btnSort" type="button" class="small-btn">SORT</button>
-        <button id="btnDeal" type="button" class="small-btn">NEW DEAL</button>
-        <button id="btnOut" type="button" class="small-btn">LOGOUT</button>
-      </div>
-    </div>
+    <!-- ==================== 1. LOGIN & AUTH SCREEN ==================== -->
+    <div id="screen-login" class="flex-1 flex flex-col items-center justify-center p-4 relative">
+        <!-- Subtle Private Admin Shield Button -->
+        <button onclick="openAdminPinModal()" class="fixed top-3 right-3 z-40 bg-black/50 hover:bg-black/80 border border-yellow-500/40 text-yellow-300 w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition" title="অ্যাডমিন প্যানেল">
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+        </button>
 
-    <div class="oval-wrap">
-      <div class="bot bot-top">
-        <div class="avatar">🧑🏻</div>
-        <div class="bot-name">Bot2</div>
-        <div class="bot-cards" id="b2Cards"></div>
-      </div>
-      <div class="bot bot-left">
-        <div class="avatar">🧔🏻</div>
-        <div class="bot-name">Bot3</div>
-        <div class="bot-cards" id="b3Cards"></div>
-      </div>
-      <div class="bot bot-right">
-        <div class="avatar">👨🏻</div>
-        <div class="bot-name">Bot1</div>
-        <div class="bot-cards" id="b1Cards"></div>
-      </div>
+        <div class="w-full max-w-md bg-black/45 backdrop-blur-md border border-yellow-500/35 rounded-3xl p-7 text-center shadow-2xl animate-pop">
+            <!-- Stylish Card Fan Logo -->
+            <div class="relative h-24 w-36 mx-auto mb-3 flex items-center justify-center">
+                <div class="playing-card w-14 h-20 flex flex-col items-center justify-center text-red-600 font-bold text-lg absolute -rotate-12 -translate-x-6 border border-gray-200">
+                    <span>A</span><span class="text-xl leading-none">♥</span>
+                </div>
+                <div class="playing-card w-14 h-20 flex flex-col items-center justify-center text-gray-900 font-bold text-lg absolute z-10 shadow-xl border border-yellow-400">
+                    <span>A</span><span class="text-xl leading-none">♠</span>
+                </div>
+                <div class="playing-card w-14 h-20 flex flex-col items-center justify-center text-red-600 font-bold text-lg absolute rotate-12 translate-x-6 border border-gray-200">
+                    <span>K</span><span class="text-xl leading-none">♦</span>
+                </div>
+            </div>
 
-      <div class="oval-table">
-        <button id="btnReady" type="button" class="ready-btn">READY</button>
-        <div id="status" style="font-size:12px;color:#ecfccb;font-weight:700;margin-top:4px;">কার্ড টেনে ৩-৩-৩-৪ সাজিয়ে READY চাপুন</div>
-        <div id="showGrid" class="show-grid hidden"></div>
-      </div>
+            <h1 class="text-4xl font-bold text-yellow-400 tracking-wide drop-shadow-md">হাজারী (Hazari)</h1>
+            <p class="text-emerald-200/90 text-base font-medium mb-7">প্লে স্টোর ক্লাসিক ১০০০ পয়েন্ট কার্ড গেম</p>
+
+            <div class="space-y-3.5">
+                <button onclick="openGmailModal()" class="w-full flex items-center justify-center gap-3 bg-white text-gray-800 hover:bg-gray-100 font-bold py-3.5 px-5 rounded-xl shadow-lg transition active:scale-95">
+                    <i class="fa-brands fa-google text-red-500 text-xl"></i>
+                    <span>জিমেইল দিয়ে লগইন</span>
+                </button>
+
+                <button onclick="loginAsGuest()" class="w-full flex items-center justify-center gap-3 btn-gold font-bold py-3.5 px-5 rounded-xl shadow-lg transition active:scale-95">
+                    <i class="fa-solid fa-user-secret text-xl"></i>
+                    <span>গেস্ট মোডে খেলুন</span>
+                </button>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-emerald-500/20 flex items-center justify-center gap-4 text-xs text-emerald-200/75">
+                <span><i class="fa-solid fa-shield-halved text-yellow-400 mr-1"></i>সুরক্ষিত গেমপ্লে</span>
+                <span><i class="fa-solid fa-coins text-yellow-400 mr-1"></i>USDT & BNB ডিপোজিট</span>
+            </div>
+        </div>
     </div>
 
-    <div class="hand-zone">
-      <div class="group-tags">
-        <span>G1 (1-3)</span>
-        <span>G2 (4-6)</span>
-        <span>G3 (7-9)</span>
-        <span>G4 (10-13)</span>
-      </div>
-      <div id="handDock" class="hand-dock"></div>
+    <!-- Mock Gmail Login Modal -->
+    <div id="modal-gmail" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-[#083021] border border-yellow-500/50 rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-brands fa-google text-red-500"></i> জিমেইল লগইন
+                </h3>
+                <button onclick="closeGmailModal()" class="text-emerald-200 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-emerald-200/80 mb-4">আপনার জিমেইল অ্যাকাউন্ট দিয়ে প্রবেশ করুন (ডেমো লগইন):</p>
+            <input id="gmail-input" type="email" placeholder="example@gmail.com" value="player.bd@gmail.com" class="w-full bg-black/50 border border-emerald-500/40 focus:border-yellow-400 outline-none rounded-xl px-4 py-3 text-white text-sm mb-3">
+            <input id="gmail-name-input" type="text" placeholder="আপনার নাম" value="রাফি আহমেদ" class="w-full bg-black/50 border border-emerald-500/40 focus:border-yellow-400 outline-none rounded-xl px-4 py-3 text-white text-sm mb-5">
+            <button onclick="submitGmailLogin()" class="w-full btn-gold font-bold py-3 rounded-xl shadow-lg">
+                লগইন নিশ্চিত করুন
+            </button>
+        </div>
     </div>
-  </div>
 
-  <script>
-    (function () {
-      const SUITS = ["♠","♥","♦","♣"];
-      const RANKS = [["2",2],["3",3],["4",4],["5",5],["6",6],["7",7],["8",8],["9",9],["10",10],["J",11],["Q",12],["K",13],["A",14]];
-      let hands = [[],[],[],[]], sel = null, done = false, sec = 120, iv = null;
-      let totals = [0,0,0,0];
-      let drag = null;
+    <!-- ==================== 2. LOBBY SCREEN ==================== -->
+    <div id="screen-lobby" class="hidden flex-1 flex flex-col p-3 sm:p-5 max-w-5xl mx-auto w-full">
+        <!-- Top Profile & Wallet Bar -->
+        <header class="flex flex-wrap items-center justify-between gap-3 bg-black/45 backdrop-blur-md border border-yellow-500/35 rounded-2xl p-3 sm:p-4 mb-6 shadow-xl">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-yellow-300 to-yellow-600 flex items-center justify-center text-gray-900 font-bold text-lg border-2 border-yellow-200 shadow-inner">
+                    <i id="lobby-avatar-icon" class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                    <h2 id="lobby-player-name" class="font-bold text-base sm:text-lg text-white leading-tight">আপনি</h2>
+                    <span id="lobby-login-badge" class="text-[11px] text-emerald-300 font-medium">গেস্ট মোড</span>
+                </div>
+            </div>
 
-      function $(id) { return document.getElementById(id); }
+            <!-- Wallet Balances + Deposit Button + Sound Toggle -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="bg-black/60 border border-emerald-500/40 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm">
+                    <span class="text-emerald-400 font-bold">USDT:</span>
+                    <span id="wallet-usdt" class="text-white font-bold">25.00</span>
+                </div>
+                <div class="bg-black/60 border border-yellow-500/40 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm">
+                    <span class="text-yellow-400 font-bold">BNB:</span>
+                    <span id="wallet-bnb" class="text-white font-bold">0.15</span>
+                </div>
+                <button onclick="openDepositModal()" class="btn-gold px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>ডিপোজিট</span>
+                </button>
+                <button onclick="toggleSound()" class="sound-btn p-2 rounded-xl bg-black/50 border border-emerald-500/30 text-yellow-300 hover:bg-black/70 transition" title="সাউন্ড অন/অফ">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button onclick="openAdminPinModal()" class="relative p-2 rounded-xl bg-yellow-500/15 border border-yellow-500/45 text-yellow-300 hover:bg-yellow-500/30 transition" title="অ্যাডমিন প্যানেল">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span id="admin-pending-badge" class="hidden absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">0</span>
+                </button>
+                <button onclick="logout()" class="p-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-200 hover:bg-red-600/40 transition" title="লগআউট">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
 
-      function openGame(name) {
-        $("who").textContent = name;
-        $("loginBox").classList.add("hidden");
-        $("gameBox").classList.remove("hidden");
-        deal();
-      }
+        <!-- Main Game Mode Selection Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 my-auto">
+            <!-- Free Mode Card -->
+            <div class="bg-black/45 backdrop-blur-md border-2 border-emerald-500/45 hover:border-emerald-400 rounded-3xl p-6 text-center shadow-2xl transition flex flex-col justify-between">
+                <div>
+                    <div class="w-16 h-16 mx-auto bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-4 border border-emerald-400/50">
+                        <i class="fa-solid fa-robot text-3xl text-emerald-300"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">ফ্রি মোড (বট)</h3>
+                    <p class="text-emerald-200/80 text-sm mb-5">কোনো ডিপোজিট ছাড়াই ৩ জন স্মার্ট বটের সাথে ফ্রিতে হাজারী খেলুন।</p>
+                </div>
+                <button onclick="startGame('free', 0)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i>
+                    <span>ফ্রিতে খেলা শুরু করুন</span>
+                </button>
+            </div>
 
-      function startTimer() {
-        clearInterval(iv);
-        sec = 120;
-        renderTimer();
-        iv = setInterval(() => {
-          if (done) return;
-          sec--;
-          renderTimer();
-          if (sec <= 0) { clearInterval(iv); showdown(true); }
-        }, 1000);
-      }
+            <!-- Online Bet Mode Card -->
+            <div class="bg-black/45 backdrop-blur-md border-2 border-yellow-500/45 hover:border-yellow-400 rounded-3xl p-6 text-center shadow-2xl transition flex flex-col justify-between">
+                <div>
+                    <div class="w-16 h-16 mx-auto bg-yellow-500/20 rounded-2xl flex items-center justify-center mb-4 border border-yellow-400/50">
+                        <i class="fa-solid fa-trophy text-3xl text-yellow-300"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-yellow-300 mb-1">অনলাইন মোড (USDT)</h3>
+                    <p class="text-emerald-200/80 text-sm mb-4">বেট অ্যামাউন্ট নির্বাচন করুন এবং জিতে নিন ৪ গুণ পুরস্কার!</p>
 
-      function renderTimer() {
-        const m = String(Math.floor(sec / 60)).padStart(2, "0");
-        const s = String(sec % 60).padStart(2, "0");
-        $("timer").textContent = m + ":" + s;
-      }
+                    <!-- Bet Amount Selector -->
+                    <div class="flex items-center justify-center gap-2 mb-5">
+                        <button id="bet-opt-5" onclick="selectBet(5)" class="bet-opt px-4 py-2 rounded-xl border border-yellow-400 bg-yellow-500 text-gray-900 font-bold text-xs sm:text-sm transition">$5 USDT</button>
+                        <button id="bet-opt-10" onclick="selectBet(10)" class="bet-opt px-4 py-2 rounded-xl border border-yellow-500/30 bg-black/40 text-yellow-200 font-bold text-xs sm:text-sm transition">$10 USDT</button>
+                        <button id="bet-opt-25" onclick="selectBet(25)" class="bet-opt px-4 py-2 rounded-xl border border-yellow-500/30 bg-black/40 text-yellow-200 font-bold text-xs sm:text-sm transition">$25 USDT</button>
+                    </div>
+                </div>
+                <button onclick="startOnlineMode()" class="w-full btn-gold font-bold py-3.5 px-5 rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>অনলাইন টেবিলে যোগ দিন</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
-      function deal() {
-        const deck = [];
-        for (const s of SUITS) for (const [l, v] of RANKS) deck.push({ s, l, v });
-        for (let i = deck.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [deck[i], deck[j]] = [deck[j], deck[i]];
-        }
-        hands = [deck.slice(0,13), deck.slice(13,26), deck.slice(26,39), deck.slice(39,52)];
-        sel = null; done = false;
-        $("btnReady").textContent = "READY";
-        $("showGrid").classList.add("hidden");
-        $("showGrid").innerHTML = "";
-        $("b1Cards").innerHTML = "";
-        $("b2Cards").innerHTML = "";
-        $("b3Cards").innerHTML = "";
-        $("status").textContent = "কার্ড টেনে ৩-৩-৩-৪ সাজিয়ে READY চাপুন";
-        renderHand();
-        startTimer();
-      }
+    <!-- ==================== ADMIN PIN LOGIN MODAL ==================== -->
+    <div id="modal-admin-pin" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-[#083021] border-2 border-yellow-500/65 rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl animate-pop">
+            <div class="w-14 h-14 mx-auto bg-yellow-500/20 rounded-2xl flex items-center justify-center mb-3 border border-yellow-400/50">
+                <i class="fa-solid fa-lock text-2xl text-yellow-300"></i>
+            </div>
+            <h3 class="text-xl font-bold text-yellow-300 mb-1">অ্যাডমিন লগইন</h3>
+            <p class="text-xs text-emerald-200/80 mb-4">শুধুমাত্র অ্যাডমিনের জন্য গোপন পিন দিন</p>
+            <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="গোপন পিন লিখুন" class="w-full text-center tracking-[0.4em] bg-black/60 border border-emerald-500/40 focus:border-yellow-400 outline-none rounded-xl px-4 py-3 text-white font-bold text-lg mb-4">
+            <div class="flex gap-2">
+                <button onclick="closeAdminPinModal()" class="w-1/2 bg-black/45 border border-emerald-500/30 text-emerald-200 font-bold py-2.5 rounded-xl text-sm">বাতিল</button>
+                <button onclick="verifyAdminPin()" class="w-1/2 btn-gold font-bold py-2.5 rounded-xl text-sm">প্রবেশ করুন</button>
+            </div>
+        </div>
+    </div>
 
-      function renderHand() {
-        const dock = $("handDock");
-        dock.innerHTML = hands[0].map((c, i) => {
-          const red = (c.s === "♥" || c.s === "♦") ? "red" : "";
-          const selected = sel === i ? "sel" : "";
-          const gap = (i === 3 || i === 6 || i === 9) ? "gap-left" : "";
-          return `<div class="card ${red} ${selected} ${gap}" data-idx="${i}">
-            <div class="c-top">${c.l}<br>${c.s}</div>
-            <div class="c-mid">${c.s}</div>
-            <div></div>
-          </div>`;
-        }).join("");
-
-        dock.querySelectorAll(".card").forEach((el, i) => {
-          el.addEventListener("pointerdown", (e) => {
-            if (done) return;
-            try { el.setPointerCapture(e.pointerId); } catch (_) {}
-            drag = { idx: i, startX: e.clientX, moved: false, el };
-            el.classList.add("dragging");
-          });
-        });
-      }
-
-      window.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        const dx = e.clientX - drag.startX;
-        if (Math.abs(dx) > 7) drag.moved = true;
-        drag.el.style.transform = `translate(${dx}px, -28px) scale(1.08)`;
-
-        const cards = [...$("handDock").querySelectorAll(".card")];
-        const target = cards.find((c, i) => {
-          if (i === drag.idx) return false;
-          const r = c.getBoundingClientRect();
-          return e.clientX >= r.left && e.clientX <= r.right;
-        });
-        if (target) {
-          const toIdx = Number(target.dataset.idx);
-          const [item] = hands[0].splice(drag.idx, 1);
-          hands[0].splice(toIdx, 0, item);
-          drag.idx = toIdx;
-          drag.startX = e.clientX;
-          renderHand();
-          const fresh = $("handDock").querySelectorAll(".card")[toIdx];
-          if (fresh) { fresh.classList.add("dragging"); drag.el = fresh; }
-        }
-      });
-
-      window.addEventListener("pointerup", () => {
-        if (!drag) return;
-        const wasMoved = drag.moved;
-        const idx = drag.idx;
-        drag.el.classList.remove("dragging");
-        drag.el.style.transform = "";
-        drag = null;
-        if (!wasMoved) {
-          if (sel === null) sel = idx;
-          else { [hands[0][sel], hands[0][idx]] = [hands[0][idx], hands[0][sel]]; sel = null; }
-          renderHand();
-        }
-      });
-
-      function eval3(cards) {
-        const v = cards.map(c => c.v).sort((a, b) => a - b);
-        const sameSuit = cards.every(c => c.s === cards[0].s);
-        const isA23 = v[0] === 2 && v[1] === 3 && v[2] === 14;
-        const isSeq = isA23 || (v[1] === v[0] + 1 && v[2] === v[1] + 1);
-        const high = isA23 ? 3.5 : v[2];
-        if (v[0] === v[2]) return { cat: 6, tie: [v[0]] };
-        if (isSeq && sameSuit) return { cat: 5, tie: [high] };
-        if (isSeq) return { cat: 4, tie: [high] };
-        if (sameSuit) return { cat: 3, tie: [v[2], v[1], v[0]] };
-        if (v[0] === v[1] || v[1] === v[2]) return { cat: 2, tie: [v[1], v[0] === v[1] ? v[2] : v[0]] };
-        return { cat: 1, tie: [v[2], v[1], v[0]] };
-      }
-
-      function cmp3(a, b) {
-        if (a.cat !== b.cat) return a.cat - b.cat;
-        for (let i = 0; i < Math.max(a.tie.length, b.tie.length); i++) {
-          const d = (a.tie[i] || 0) - (b.tie[i] || 0);
-          if (d) return d;
-        }
-        return 0;
-      }
-
-      function paintBotCards(id, cards) {
-        $(id).innerHTML = cards.map(c => `<span class="mini ${(c.s==="♥"||c.s==="♦")?"red":""}">${c.l}${c.s}</span>`).join("");
-      }
-
-      function showdown(timeout) {
-        if (done) return;
-        done = true;
-        clearInterval(iv);
-        const names = ["You", "Bot1", "Bot2", "Bot3"];
-        const pts = [0, 0, 0, 0];
-
-        for (let p = 1; p < 4; p++) hands[p].sort((a, b) => b.v - a.v);
-        paintBotCards("b1Cards", hands[1]);
-        paintBotCards("b2Cards", hands[2]);
-        paintBotCards("b3Cards", hands[3]);
-
-        const cells = [];
-        for (let g = 0; g < 3; g++) {
-          let best = 0;
-          for (let p = 1; p < 4; p++) {
-            if (cmp3(eval3(hands[p].slice(g * 3, g * 3 + 3)), eval3(hands[best].slice(g * 3, g * 3 + 3))) > 0) best = p;
-          }
-          pts[best] += 100;
-          cells.push(`<div class="show-cell">G${g+1}: <b>${names[best]}</b> (+100)</div>`);
-        }
-
-        let best4 = 0;
-        for (let p = 1; p < 4; p++) {
-          const mP = Math.max(...hands[p].slice(9).map(c => c.v));
-          const mB = Math.max(...hands[best4].slice(9).map(c => c.v));
-          if (mP > mB) best4 = p;
-        }
-        pts[best4] += 50;
-        cells.push(`<div class="show-cell">G4: <b>${names[best4]}</b> (+50)</div>`);
-
-        for (let i = 0; i < 4; i++) totals[i] += pts[i];
-        $("scorePill").textContent = `You:${totals[0]} | B1:${totals[1]} | B2:${totals[2]} | B3:${totals[3]}`;
-        $("showGrid").innerHTML = cells.join("");
-        $("showGrid").classList.remove("hidden");
-        $("btnReady").textContent = "NEXT DEAL";
-        $("status").textContent = (timeout ? "সময় শেষ! " : "") + "শোডাউন সম্পন্ন";
-      }
-
-      $("btnGmail").addEventListener("click", () => {
-        const em = ($("emailInp").value || "").trim();
-        if (!em.includes("@")) { $("loginMsg").textContent = "সঠিক জিমেইল লিখুন"; return; }
-        openGame(em);
-      });
-      $("btnGuest").addEventListener("click", () => openGame("Guest"));
-      $("btnSort").addEventListener("click", () => {
-        hands[0].sort((a, b) => b.v - a.v || a.s.localeCompare(b.s));
-        sel = null;
-        renderHand();
-      });
-      $("btnDeal").addEventListener("click", deal);
-      $("btnOut").addEventListener("click", () => {
-        clearInterval(iv);
-        $("gameBox").classList.add("hidden");
-        $("loginBox").classList.remove("hidden");
-      });
-      $("btnReady").addEventListener("click", () => (done ? deal() : showdown(false)));
-    })();
-  </script>
-</body>
-</html>
+    <!-- ==================== ADMIN PANEL MODAL ==================== -->
+    <div id="modal-admin-panel" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-[#06261a] border-2 border-yellow-500/70 rounded-3xl p-4 sm:p-6 max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl animate-pop">
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b border-yellow-500/25 pb-3 mb-4">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-yellow-300 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i> অ্যাডমিন প্যানেল
+                    </h3>
+                    <p class="text-xs text-emerald-200/80">ডিপোজিট রিকোয়েস্ট এপ্রুভাল ও ওয়ালেট সেটিংস</p>
+                </div>
+                <button o
